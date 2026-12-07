@@ -108,19 +108,20 @@ export const stack = [
     ],
   },
   {
+    id: 'cloud',
+    items: [
+      { name: 'Google Cloud', file: 'googlecloud.svg' },
+      { name: 'Microsoft Azure', file: 'azure.svg' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Terraform', file: 'terraform.svg' },
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+    ],
+  },
+  {
     id: 'ai',
     items: [
       { name: 'LangGraph', file: 'langgraph.svg' },
       { name: 'LangChain', file: 'langchain.svg' },
-    ],
-  },
-  {
-    id: 'tools',
-    items: [
-      { name: 'Codex', file: 'codex.svg' },
-      { name: 'Claude', file: 'claude.svg' },
-      { name: 'Cursor', file: 'cursor.svg' },
-      { name: 'DeepSeek', file: 'deepseek.svg' },
     ],
   },
   {
@@ -136,13 +137,12 @@ export const stack = [
     ],
   },
   {
-    id: 'cloud',
+    id: 'tools',
     items: [
-      { name: 'Google Cloud', file: 'googlecloud.svg' },
-      { name: 'Microsoft Azure', file: 'azure.svg' },
-      { name: 'Docker', file: 'docker.svg' },
-      { name: 'Terraform', file: 'terraform.svg' },
-      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'Codex', file: 'codex.svg' },
+      { name: 'Claude', file: 'claude.svg' },
+      { name: 'Cursor', file: 'cursor.svg' },
+      { name: 'DeepSeek', file: 'deepseek.svg' },
     ],
   },
 ];
