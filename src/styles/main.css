@@ -523,6 +523,20 @@ main:focus {
 
 /* Cabecera compacta en móviles estrechos: marca, idioma y menú caben a 320 px. */
 @media (max-width: 26rem) {
+  /* La tarjeta central ya muestra el nombre: aquí solo queda «1 de 7» a la vista. */
+  .reel__current {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .hero__role {
+    font-size: var(--text-base);
+  }
+
   .site-header__inner {
     gap: var(--space-xs);
   }
@@ -893,7 +907,7 @@ main:focus {
   scroll-snap-align: center;
 }
 
-.reel:not(.is-3d) {
+.reel:not(.is-lanes) {
   --card-w: clamp(9.5rem, 7rem + 8vw, 13.5rem);
   margin-block-start: calc(var(--wordmark) * -0.12);
 }
@@ -929,14 +943,6 @@ main:focus {
   display: block;
   min-block-size: 0;
   overflow: hidden;
-}
-
-.reel__visual--shot img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: left top;
-  pointer-events: none;
 }
 
 .reel__visual--band {
@@ -998,49 +1004,65 @@ main:focus {
   text-underline-offset: 0.2em;
 }
 
-/* Con JS: anillo 3D. El ángulo lo actualiza main.js en --angle. */
-.reel.is-3d {
-  --radius: calc(var(--card-w) * 1.98);
+/* Con JS: tres carriles. main.js fija --o (-2 a 2) en cada tarjeta.
+   La traslación entre carriles supera el ancho de la tarjeta y el giro ocurre sobre la propia cara
+   (con escala menor en los laterales), así nunca hay solapamiento entre caras visibles. */
+.reel.is-lanes {
+  --card-w: clamp(8.75rem, 5.5rem + 10vw, 14rem);
+  --lane: calc(var(--card-w) + clamp(1rem, 0.5rem + 2.4vw, 2.75rem));
 }
 
-.reel.is-3d .reel__viewport {
+.reel.is-lanes .reel__link {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+@media (max-width: 47.99rem) {
+  .reel.is-lanes {
+    --card-h: calc(var(--card-w) * 1.55);
+  }
+}
+
+.reel.is-lanes .reel__viewport {
   display: grid;
   place-items: center;
-  block-size: calc(var(--card-h) + 2.5rem);
+  block-size: calc(var(--card-h) + 2rem);
   overflow: visible;
-  perspective: calc(var(--card-w) * 7);
-  perspective-origin: 50% 30%;
   touch-action: pan-y;
-  cursor: grab;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.reel.is-3d .reel__viewport.is-dragging {
-  cursor: grabbing;
-}
-
-.reel.is-3d .reel__ring {
+.reel.is-lanes .reel__ring {
   position: relative;
   display: block;
   inline-size: var(--card-w);
   block-size: var(--card-h);
   margin: 0;
   padding: 0;
-  transform-style: preserve-3d;
-  transform: rotateZ(-4deg) rotateX(7deg) translateZ(calc(var(--radius) * -1)) rotateY(calc(var(--angle, 0deg) * -1));
 }
 
-.reel.is-3d .reel__card {
+.reel.is-lanes .reel__card {
+  --side: clamp(-1, var(--o, 0), 1);
   position: absolute;
   inset: 0;
-  transform: rotateY(calc(var(--i) * var(--step, 30deg))) translateZ(var(--radius));
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  transform: translateX(calc(var(--o, 0) * var(--lane))) perspective(60rem) rotateY(calc(var(--side) * -14deg))
+    scale(var(--scale, 1));
+  transition:
+    transform 700ms var(--ease-in-out),
+    opacity 400ms var(--ease-out);
 }
 
-.reel.is-3d .reel__card.is-back {
+.reel.is-lanes .reel__card.is-side {
+  --scale: 0.9;
+}
+
+.reel.is-lanes .reel__card.is-hidden {
+  opacity: 0;
   pointer-events: none;
+}
+
+.reel.is-lanes .reel__card.no-anim {
+  transition: none;
 }
 
 .reel__controls {
@@ -1198,108 +1220,6 @@ main:focus {
   white-space: nowrap;
 }
 
-.status--light {
-  border-color: var(--color-band-muted);
-  color: var(--color-band-ink);
-}
-
-/* ---------- Caso destacado: Citoo ---------- */
-
-.lead-case {
-  padding-block: var(--space-section);
-  background: var(--color-band);
-  color: var(--color-band-ink);
-}
-
-.lead-case :focus-visible {
-  outline-color: var(--color-band-accent);
-}
-
-.lead-case ::selection {
-  background: var(--color-band-ink);
-  color: var(--color-band);
-}
-
-.lead-case__grid {
-  display: grid;
-  gap: var(--space-2xl) var(--space-xl);
-  align-items: center;
-}
-
-.lead-case__copy {
-  display: grid;
-  gap: var(--space-md);
-  justify-items: start;
-}
-
-.lead-case__title {
-  font-size: clamp(4.5rem, 2.2rem + 8vw, 10rem);
-  line-height: 0.85;
-  letter-spacing: -0.01em;
-}
-
-.lead-case__subtitle {
-  max-inline-size: 22ch;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.lead-case__role {
-  max-inline-size: 40ch;
-  color: var(--color-band-muted);
-}
-
-.lead-case__label {
-  margin-block-start: var(--space-md);
-  color: var(--color-band-muted);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.lead-case__features {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--space-lg);
-  inline-size: 100%;
-  max-inline-size: 30rem;
-  list-style: none;
-}
-
-.lead-case__features li {
-  padding-block: var(--space-xs);
-  border-block-start: 1px solid var(--color-band-rule);
-}
-
-.lead-case__action {
-  margin-block-start: var(--space-md);
-}
-
-.lead-case__shot {
-  display: grid;
-  gap: var(--space-sm);
-  min-width: 0;
-}
-
-.lead-case__shot img {
-  inline-size: 100%;
-  border-radius: 0.75rem;
-  background: var(--color-band-2);
-}
-
-.lead-case__shot figcaption {
-  color: var(--color-band-muted);
-  font-size: var(--text-sm);
-}
-
-@media (min-width: 64rem) {
-  .lead-case__grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-}
-
 /* ---------- Proyectos ---------- */
 
 .projects {
@@ -1352,8 +1272,7 @@ main:focus {
   grid-template-areas:
     'meta'
     'main'
-    'side'
-    'media';
+    'side';
 }
 
 .project__meta {
@@ -1484,43 +1403,14 @@ main:focus {
   gap: 0 var(--space-lg);
 }
 
-.project__media {
-  grid-area: media;
-  display: grid;
-  gap: var(--space-xs);
-  align-content: start;
-  min-width: 0;
-}
-
-.project__media img {
-  inline-size: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: top;
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-card);
-}
-
-.project__media figcaption {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-}
-
 @media (min-width: 48rem) {
   .project__body {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     grid-template-areas:
       'meta meta'
       'main side'
-      'media media';
   }
 
-  .project--media .project__body {
-    grid-template-areas:
-      'meta meta'
-      'main media'
-      'side media';
-  }
 }
 
 @media (min-width: 64rem) {
@@ -1534,12 +1424,6 @@ main:focus {
     padding-block-start: var(--space-xs);
   }
 
-  .project--media .project__body {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
-    grid-template-areas:
-      'meta main media'
-      'meta side media';
-  }
 }
 
 @supports selector(:has(*)) {
@@ -1746,30 +1630,6 @@ main:focus {
   .contact__grid {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
-}
-
-/* ---------- Pie ---------- */
-
-.site-footer {
-  border-block-start: 1px solid var(--color-rule);
-  font-size: var(--text-sm);
-}
-
-.site-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-xl);
-  padding-block: var(--space-lg);
-  color: var(--color-muted);
-}
-
-.site-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  color: var(--color-ink);
 }
 
 /* ---------- Movimiento: solo entradas y microinteracciones ---------- */

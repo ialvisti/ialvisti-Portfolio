@@ -26,7 +26,7 @@ npm run preview # sirve dist/ en local
 - `vite.config.js`: plugin que sustituye el marcador de `index.html` (inglés) y `es/index.html` (español) por la página generada, y emite `sitemap.xml` y `robots.txt`.
 - `src/styles/main.css`: tokens y estilos.
 - `src/main.js`: mejoras progresivas (cinta 3D del hero, menú, anuncios accesibles, copiar correo, revelados).
-- `src/assets/`: fuentes autoalojadas (licencias OFL incluidas) y la captura pública de Citoo.
+- `src/assets/`: fuentes autoalojadas (licencias OFL incluidas).
 - `src/assets/stack/`: logos SVG de la sección de stack, de Devicon (MIT) y Simple Icons (CC0).
   Procedencia exacta en `src/assets/stack/SOURCES.md` y licencias junto a los archivos.
   Las marcas pertenecen a sus dueños y solo identifican tecnologías usadas.

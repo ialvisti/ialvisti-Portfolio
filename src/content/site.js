@@ -10,7 +10,6 @@ export const site = {
   github: 'https://github.com/ialvisti',
   githubLabel: 'github.com/ialvisti',
   sourceRepo: 'https://github.com/ialvisti/ialvisti-Portfolio',
-  citoo: 'https://citoo.net/',
 };
 
 // Inglés en la raíz, español en /es/. /en/ queda como redirección de transición (en/index.html).
@@ -22,74 +21,69 @@ export const locales = {
 // Las claves de `tags` alimentan el filtro de proyectos; sus nombres visibles están en cada idioma.
 export const filters = ['agents', 'automation', 'product'];
 
-// `status` es una clave de `status` en cada idioma (etiqueta visible del estado).
+// Todos los proyectos muestran el mismo estado (`status` en cada idioma).
 export const projects = [
+  {
+    id: 'citoo',
+    tags: ['product'],
+    stack: [],
+  },
   {
     id: 'compass',
     tags: ['agents', 'product'],
-    status: 'integration',
     stack: ['TypeScript', 'LangGraph', 'LangChain', 'React', 'PostgreSQL', 'Next.js'],
   },
   {
     id: 'forusguide',
     tags: ['agents'],
-    status: 'completed',
     stack: ['LangGraph', 'Pinecone', 'Cloud Run', 'BigQuery'],
   },
   {
     id: 'forusbots',
     tags: ['automation', 'agents'],
-    status: 'completed',
     stack: ['Node.js', 'Playwright', 'MCP', 'Cloud Run'],
     links: { repo: 'https://github.com/ialvisti/ForUsBots', pr: 'https://github.com/ialvisti/ForUsBots/pull/1' },
   },
   {
     id: 'b2b',
     tags: ['product'],
-    status: 'mvp',
     stack: ['ASP.NET Core', 'C#', 'PostgreSQL'],
   },
   {
     id: 'holstein',
     tags: ['product', 'automation'],
-    status: 'completed',
     stack: ['Express', 'Microsoft Entra ID', 'Plytix', 'GitHub Actions'],
   },
   {
     id: 'containers',
     tags: ['product'],
-    status: 'engine',
     stack: ['React', 'TypeScript', 'Three.js'],
   },
   {
     id: 'claims',
     tags: ['automation', 'product'],
-    status: 'production',
     stack: ['Next.js', 'TypeScript', 'n8n'],
   },
   {
     id: 'purchasing',
     tags: ['automation', 'product'],
-    status: 'completed',
     stack: ['Next.js', 'Fastify', 'Azure Container Apps', 'Terraform'],
   },
   {
     id: 'sourcedesk',
     tags: ['product'],
-    status: 'completed',
     stack: ['React', 'IndexedDB', 'Supabase', 'OCR', 'Asana'],
   },
   {
     id: 'sar',
     tags: ['automation'],
-    status: 'completed',
     stack: ['Python', 'Cloud Run Jobs', 'Document AI', 'Jira'],
   },
 ];
 
-// Orden de la cinta del hero. `band` elige el tono de la cápsula cuando no hay captura.
+// Orden de la cinta del hero (tarjetas tipográficas). `band` elige el tono de la cápsula.
 export const reel = [
-  { id: 'citoo', image: 'citoo' },
+  { id: 'citoo', band: 2 },
   { id: 'compass', band: 3 },
   { id: 'forusguide', band: 1 },
   { id: 'forusbots', band: 4 },
@@ -106,6 +100,11 @@ export const stack = [
       { name: 'Python', file: 'python.svg' },
       { name: 'TypeScript', file: 'typescript.svg' },
       { name: 'JavaScript', file: 'javascript.svg' },
+      { name: 'PHP', file: 'php.svg' },
+      { name: 'C#', file: 'csharp.svg' },
+      { name: 'HTML', file: 'html5.svg' },
+      { name: 'CSS', file: 'css3.svg' },
+      { name: 'SQL', file: 'sql.svg' },
     ],
   },
   {
@@ -116,6 +115,15 @@ export const stack = [
     ],
   },
   {
+    id: 'tools',
+    items: [
+      { name: 'Codex', file: 'codex.svg' },
+      { name: 'Claude', file: 'claude.svg' },
+      { name: 'Cursor', file: 'cursor.svg' },
+      { name: 'DeepSeek', file: 'deepseek.svg' },
+    ],
+  },
+  {
     id: 'web',
     items: [
       { name: 'React', file: 'react.svg' },
@@ -123,6 +131,8 @@ export const stack = [
       { name: 'Node.js', file: 'nodejs.svg' },
       { name: 'Fastify', file: 'fastify.svg' },
       { name: 'Playwright', file: 'playwright.svg' },
+      { name: 'n8n', file: 'n8n.svg' },
+      { name: 'Microsoft Power Automate', file: 'powerautomate.svg' },
     ],
   },
   {
@@ -133,9 +143,6 @@ export const stack = [
       { name: 'Docker', file: 'docker.svg' },
       { name: 'Terraform', file: 'terraform.svg' },
       { name: 'PostgreSQL', file: 'postgresql.svg' },
-      { name: 'n8n', file: 'n8n.svg' },
     ],
   },
 ];
-
-export const citooImage = { src: '/src/assets/img/citoo-agenda.webp', width: 1100, height: 751 };

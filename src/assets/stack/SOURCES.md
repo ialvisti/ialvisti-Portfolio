@@ -18,3 +18,15 @@ Logos identify the technologies used. Brand marks belong to their respective own
 - Playwright (`playwright.svg`) — [Devicon](https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/playwright/playwright-original.svg).
 - n8n (`n8n.svg`) — [Devicon](https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/n8n/n8n-original.svg).
 - Node.js (`nodejs.svg`) — [Devicon](https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nodejs/nodejs-original.svg).
+
+## Additional logos
+
+- PHP (`php.svg`) — [Devicon](https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/php/php-original.svg).
+- HTML (`html5.svg`) — [Devicon](https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/html5/html5-original.svg).
+- CSS (`css3.svg`) — [Devicon](https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/css3/css3-original.svg).
+- C# (`csharp.svg`) — [Devicon](https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/csharp/csharp-original.svg).
+- Codex (`codex.svg`) — [Lobe Icons](https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/codex-color.svg).
+- Claude (`claude.svg`) — [Lobe Icons](https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/claude-color.svg).
+- Cursor (`cursor.svg`) — [Lobe Icons](https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/cursor.svg).
+- DeepSeek (`deepseek.svg`) — [Lobe Icons](https://unpkg.com/@lobehub/icons-static-svg@1.107.0/icons/deepseek-color.svg).
+- Microsoft Power Automate (`powerautomate.svg`): official icon from [Microsoft Learn, Power Platform icons](https://learn.microsoft.com/en-us/power-platform/guidance/icons), unchanged.

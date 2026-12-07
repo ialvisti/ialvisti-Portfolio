@@ -2,7 +2,7 @@
 // Lo usa el plugin de Vite (vite.config.js) tanto en desarrollo como en build.
 
 import { html, raw } from './html.js';
-import { site, locales, projects, filters, citooImage, reel, stack } from '../content/site.js';
+import { site, locales, projects, filters, reel, stack } from '../content/site.js';
 import es from '../content/es.js';
 import en from '../content/en.js';
 
@@ -43,12 +43,10 @@ ${header(ctx)}
 <main id="${t.ids.main}" tabindex="-1">
 ${hero(ctx)}
 ${career(ctx)}
-${citoo(ctx)}
 ${projectList(ctx)}
 ${stackSection(ctx)}
 ${contact(ctx)}
 </main>
-${footer(ctx)}
 </body>
 </html>
 `}`;
@@ -131,27 +129,18 @@ function languageSelector({ t, loc }) {
       </details>`;
 }
 
-const images = {
-  citoo: citooImage,
-};
-
 function hero(ctx) {
   const { t } = ctx;
   const r = t.reel;
   const total = reel.length;
 
+  // Tarjetas tipográficas: sin imágenes. La banda de color lleva la métrica o la palabra técnica.
   const card = (entry, i) => {
     const c = r.cards[entry.id];
-    const href = entry.id === 'citoo' ? `#${t.ids.projects}` : `#project-${entry.id}`;
-    const img = entry.image ? images[entry.image] : null;
     return html`
         <li class="reel__card" style="--i: ${i}" data-name="${c.name}">
-          <a class="reel__link" href="${href}">
-            ${
-              img
-                ? html`<span class="reel__visual reel__visual--shot"><img src="${img.src}" width="${img.width}" height="${img.height}" alt="" decoding="async"${i === 0 ? raw(' fetchpriority="high"') : ''} draggable="false"></span>`
-                : html`<span class="reel__visual reel__visual--band reel__visual--${entry.band}" aria-hidden="true">${c.metric}</span>`
-            }
+          <a class="reel__link" href="#project-${entry.id}">
+            <span class="reel__visual reel__visual--band reel__visual--${entry.band}" aria-hidden="true">${c.metric}</span>
             <span class="reel__text">
               <span class="reel__org">${c.org}</span>
               <span class="reel__name">${c.name}</span>
@@ -193,27 +182,6 @@ function hero(ctx) {
 </section>`;
 }
 
-function citoo({ t }) {
-  const c = t.citoo;
-  return html`<section class="lead-case" id="${t.ids.projects}">
-  <div class="wrap lead-case__grid">
-    <div class="lead-case__copy" data-reveal>
-      ${statusTag(t, 'development', 'status--light')}
-      <h2 class="lead-case__title">${c.title}</h2>
-      <p class="lead-case__subtitle">${c.subtitle}</p>
-      <p class="lead-case__role">${c.role}</p>
-      <h3 class="lead-case__label">${c.featuresLabel}</h3>
-      <ul class="lead-case__features" role="list">${c.features.map((feature) => html`<li>${feature}</li>`)}</ul>
-      <p class="lead-case__action"><a class="button button--light" href="${site.citoo}">${c.cta}</a></p>
-    </div>
-    <figure class="lead-case__shot" data-reveal="wipe">
-      <img src="${citooImage.src}" width="${citooImage.width}" height="${citooImage.height}" alt="${c.alt}" loading="lazy" decoding="async">
-      <figcaption>${c.caption}</figcaption>
-    </figure>
-  </div>
-</section>`;
-}
-
 function projectList({ t }) {
   const p = t.projects;
   const total = projects.length;
@@ -221,11 +189,10 @@ function projectList({ t }) {
   const item = (project) => {
     const c = p.items[project.id];
     const titleId = `project-${project.id}`;
-    const media = Boolean(project.image);
     return html`
-      <li class="project${media ? ' project--media' : ''}" data-tags="${project.tags.join(' ')}">
+      <li class="project" data-tags="${project.tags.join(' ')}">
         <article class="project__body" aria-labelledby="${titleId}">
-          <p class="project__meta"><span class="project__org">${c.org}</span> <span class="project__context">${c.context}</span> ${statusTag(t, project.status)}</p>
+          <p class="project__meta"><span class="project__org">${c.org}</span> <span class="project__context">${c.context}</span> <span class="status">${t.status}</span></p>
           <div class="project__main">
             <h3 class="project__name" id="${titleId}">${c.name}</h3>
             <p class="project__summary">${c.summary}</p>
@@ -242,7 +209,7 @@ function projectList({ t }) {
             )}</ul>`
               : ''
           }
-            <dl class="project__stack"><dt>${p.stack}</dt><dd>${project.stack.join(', ')}</dd></dl>${
+            ${project.stack.length ? html`<dl class="project__stack"><dt>${p.stack}</dt><dd>${project.stack.join(', ')}</dd></dl>` : ''}${
               project.links
                 ? html`
             <p class="project__links">${Object.entries(project.links).map(
@@ -250,20 +217,12 @@ function projectList({ t }) {
             )}</p>`
                 : ''
             }
-          </div>${
-            media
-              ? html`
-          <figure class="project__media">
-            <img src="${project.image.src}" width="${project.image.width}" height="${project.image.height}" alt="${c.alt}" loading="lazy" decoding="async">
-            <figcaption>${c.caption}</figcaption>
-          </figure>`
-              : ''
-          }
+          </div>
         </article>
       </li>`;
   };
 
-  return html`<section class="projects" id="${t.ids.cases}">
+  return html`<section class="projects" id="${t.ids.projects}">
   <div class="wrap">
     <div class="section-head" data-reveal>
       <h2 class="section-title">${p.title}</h2>
@@ -286,10 +245,6 @@ function projectList({ t }) {
     <p class="more-code"><a class="text-link" href="${site.github}">${p.more.profile}</a></p>
   </div>
 </section>`;
-}
-
-function statusTag(t, kind = 'completed', extra = '') {
-  return html`<span class="status${extra ? ` ${extra}` : ''}">${t.status[kind]}</span>`;
 }
 
 function career({ t }) {
@@ -369,14 +324,4 @@ function contact({ t }) {
     </div>
   </div>
 </section>`;
-}
-
-function footer({ t, other }) {
-  return html`<footer class="site-footer">
-  <div class="wrap site-footer__inner">
-    <p>${site.fullName}</p>
-    <p><a href="${site.sourceRepo}">${t.footer.source}</a></p>
-    <p><a href="${locales[other].path}" hreflang="${other}" lang="${other}">${locales[other].name}</a></p>
-  </div>
-</footer>`;
 }

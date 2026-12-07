@@ -24,31 +24,18 @@ function initMenu() {
   matchMedia('(min-width: 48rem)').addEventListener('change', close);
 }
 
+// Cinta del hero: tres carriles separados (anterior, actual, siguiente).
+// Cada tarjeta solo se traslada a su carril y gira sobre su propio centro, así las caras nunca se solapan.
 function initReel(root) {
   if (!root) return;
   const viewport = root.querySelector('[data-reel-viewport]');
-  const ring = root.querySelector('.reel__ring');
   const cards = [...root.querySelectorAll('.reel__card')];
   const controls = document.querySelector('[data-reel-controls]');
-  if (!viewport || !ring || !controls || cards.length < 3) return;
+  if (!viewport || !controls || cards.length < 3) return;
 
-  // El anillo tiene el doble de posiciones que proyectos para que la cinta se vea llena.
-  // Las copias son decorativas: inertes y fuera del árbol de accesibilidad.
   const count = cards.length;
-  const clones = cards.map((card, i) => {
-    const clone = card.cloneNode(true);
-    clone.style.setProperty('--i', count + i);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.inert = true;
-    clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-    ring.append(clone);
-    return clone;
-  });
-  const slots = [...cards, ...clones];
-  const step = 360 / slots.length;
-  root.style.setProperty('--step', `${step}deg`);
-  const speed = 9; // grados por segundo: una vuelta cada 40 s
-  const maxTravel = 720; // la rotación automática se detiene sola tras dos vueltas
+  const interval = 3600; // ms por tarjeta
+  const maxSteps = count * 2; // la rotación automática se detiene sola tras dos vueltas
   const position = controls.querySelector('[data-reel-position]');
   const current = controls.querySelector('[data-reel-current]');
   const live = controls.querySelector('[data-reel-live]');
@@ -56,150 +43,114 @@ function initReel(root) {
   const toggleLabel = controls.querySelector('[data-reel-toggle-label]');
   const bars = [...controls.querySelectorAll('.reel__progress span')];
 
-  let angle = 0;
-  let target = null;
+  let active = 0;
   let playing = !reducedMotion.matches;
-  let travelled = 0;
+  let steps = 0;
   let hovering = false;
   let focused = false;
   let onScreen = true;
-  let active = -1;
-  let frame = 0;
-  let last = 0;
+  let timer = 0;
   let drag = null;
   let suppressClick = false;
 
-  root.classList.add('is-3d');
+  root.classList.add('is-lanes');
   controls.hidden = false;
 
-  const wrap = (deg) => ((((deg + 180) % 360) + 360) % 360) - 180;
-  const autoRunning = () => playing && !hovering && !focused && !drag && onScreen && !document.hidden;
+  const offset = (i) => {
+    let o = (((i - active) % count) + count) % count;
+    if (o > count / 2) o -= count;
+    return o;
+  };
 
-  function render() {
-    root.style.setProperty('--angle', `${angle}deg`);
-    slots.forEach((card, i) => {
-      const facing = Math.cos((wrap(i * step - angle) * Math.PI) / 180);
-      card.classList.toggle('is-back', facing < 0.25);
+  function render(animate = true) {
+    cards.forEach((card, i) => {
+      const o = offset(i);
+      const before = card.dataset.offset === undefined ? o : Number(card.dataset.offset);
+      card.classList.toggle('no-anim', !animate || Math.abs(o - before) > 1);
+      card.dataset.offset = String(o);
+      card.style.setProperty('--o', String(Math.max(-2, Math.min(2, o))));
+      card.classList.toggle('is-active', o === 0);
+      card.classList.toggle('is-side', Math.abs(o) === 1);
+      card.classList.toggle('is-hidden', Math.abs(o) > 1);
     });
-    const index = (((Math.round(angle / step) % count) + count) % count);
-    if (index !== active) {
-      active = index;
-      position.textContent = fill(position.dataset.template, { n: index + 1, total: count });
-      current.textContent = cards[index].dataset.name;
-      bars.forEach((bar, i) => bar.classList.toggle('is-active', i === index));
-    }
+    position.textContent = fill(position.dataset.template, { n: active + 1, total: count });
+    current.textContent = cards[active].dataset.name;
+    bars.forEach((bar, i) => bar.classList.toggle('is-active', i === active));
+  }
+
+  function goTo(index, announce = false) {
+    active = ((index % count) + count) % count;
+    render();
+    if (announce) live.textContent = `${position.textContent}: ${cards[active].dataset.name}`;
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing || hovering || focused || drag || !onScreen || document.hidden) return;
+    timer = setTimeout(() => {
+      steps += 1;
+      goTo(active + 1);
+      if (steps >= maxSteps) setPlaying(false);
+      else schedule();
+    }, interval);
   }
 
   function setPlaying(value) {
     playing = value;
-    if (value && travelled >= maxTravel) travelled = 0;
+    if (value && steps >= maxSteps) steps = 0;
     controls.dataset.state = value ? 'playing' : 'paused';
     toggleLabel.textContent = value ? toggle.dataset.labelPause : toggle.dataset.labelPlay;
-    wake();
+    schedule();
   }
 
-  function tick(now) {
-    frame = 0;
-    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
-    last = now;
-    if (target !== null) {
-      const diff = target - angle;
-      if (Math.abs(diff) < 0.05 || reducedMotion.matches) {
-        angle = target;
-        target = null;
-      } else {
-        angle += diff * Math.min(1, dt * 7);
-      }
-    } else if (autoRunning()) {
-      angle += speed * dt;
-      travelled += speed * dt;
-      if (travelled >= maxTravel) setPlaying(false);
-    }
-    render();
-    if (target !== null || autoRunning()) frame = requestAnimationFrame(tick);
-    else last = 0;
-  }
-
-  function wake() {
-    if (!frame) frame = requestAnimationFrame(tick);
-  }
-
-  function goTo(index, announce = false) {
-    const base = index * step;
-    target = base + Math.round((angle - base) / 360) * 360;
-    if (reducedMotion.matches) {
-      angle = target;
-      target = null;
-      render();
-    } else {
-      wake();
-    }
-    if (announce) {
-      const n = ((index % count) + count) % count;
-      live.textContent = `${fill(position.dataset.template, { n: n + 1, total: count })}: ${cards[n].dataset.name}`;
-    }
-  }
-
-  const nearest = () => Math.round(angle / step);
-
-  controls.querySelector('[data-reel-prev]').addEventListener('click', () => {
+  const manual = (delta) => {
     setPlaying(false);
-    goTo(nearest() - 1, true);
-  });
-  controls.querySelector('[data-reel-next]').addEventListener('click', () => {
-    setPlaying(false);
-    goTo(nearest() + 1, true);
-  });
+    goTo(active + delta, true);
+  };
+  controls.querySelector('[data-reel-prev]').addEventListener('click', () => manual(-1));
+  controls.querySelector('[data-reel-next]').addEventListener('click', () => manual(1));
   toggle.addEventListener('click', () => setPlaying(!playing));
 
-  // Pausa al pasar el puntero o al enfocar; la tarjeta enfocada gira al frente.
-  viewport.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'mouse') hovering = true;
+  viewport.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') {
+      hovering = true;
+      schedule();
+    }
   });
   viewport.addEventListener('pointerleave', () => {
     hovering = false;
-    wake();
+    schedule();
   });
+
+  // Al tabular, la tarjeta enfocada pasa al carril central y la rotación se pausa.
   root.addEventListener('focusin', (event) => {
     focused = true;
     const card = event.target.closest('.reel__card');
-    if (card) goTo(cards.indexOf(card));
+    if (card && cards.indexOf(card) !== active) goTo(cards.indexOf(card));
+    schedule();
   });
   root.addEventListener('focusout', (event) => {
     if (!root.contains(event.relatedTarget)) {
       focused = false;
-      wake();
+      schedule();
     }
   });
 
-  // Arrastre horizontal. touch-action: pan-y deja el scroll vertical al navegador.
+  // Deslizar en horizontal cambia de tarjeta; touch-action: pan-y deja el scroll vertical al navegador.
   viewport.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
-    drag = { x: event.clientX, start: angle, moved: false, id: event.pointerId };
-    target = null;
-  });
-  viewport.addEventListener('pointermove', (event) => {
-    if (!drag || event.pointerId !== drag.id) return;
-    const dx = event.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 6) {
-      drag.moved = true;
-      viewport.setPointerCapture(event.pointerId);
-      viewport.classList.add('is-dragging');
-    }
-    if (drag.moved) {
-      angle = drag.start - dx * (180 / Math.max(viewport.clientWidth, 320));
-      render();
-    }
+    drag = { x: event.clientX, id: event.pointerId };
   });
   const endDrag = (event) => {
     if (!drag || event.pointerId !== drag.id) return;
-    if (drag.moved) {
-      suppressClick = true;
-      viewport.classList.remove('is-dragging');
-      goTo(nearest(), true);
-    }
+    const dx = event.clientX - drag.x;
     drag = null;
-    wake();
+    if (Math.abs(dx) > 40) {
+      suppressClick = true;
+      manual(dx < 0 ? 1 : -1);
+    } else {
+      schedule();
+    }
   };
   viewport.addEventListener('pointerup', endDrag);
   viewport.addEventListener('pointercancel', endDrag);
@@ -218,15 +169,15 @@ function initReel(root) {
 
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
-    wake();
+    schedule();
   }).observe(root);
-  document.addEventListener('visibilitychange', wake);
+  document.addEventListener('visibilitychange', schedule);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) setPlaying(false);
   });
 
+  render(false);
   setPlaying(playing);
-  render();
 }
 
 // El selector de idioma es un <details> nativo; aquí solo se cierra con Escape o al tocar fuera.
@@ -248,6 +199,26 @@ function initFilter(status) {
   const section = status.closest('section');
   const items = [...section.querySelectorAll('.project')];
   const hasSupport = CSS.supports('selector(:has(*))');
+  const all = section.querySelector('#filter-all');
+
+  // Un enlace a un caso oculto por el filtro (por ejemplo desde la cinta) vuelve a «Todos» antes de navegar.
+  const reveal = (hash) => {
+    const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    const item = target && target.closest('.project');
+    if (!item || item.getClientRects().length || !all) return;
+    all.checked = true;
+    all.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) reveal(link.getAttribute('href'));
+    },
+    true,
+  );
+  addEventListener('hashchange', () => reveal(location.hash));
+  reveal(location.hash);
   section.addEventListener('change', (event) => {
     if (event.target.name !== 'project-filter') return;
     const value = event.target.value;

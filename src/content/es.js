@@ -9,29 +9,22 @@ export default {
   ids: {
     main: 'contenido',
     projects: 'proyectos',
-    cases: 'casos',
     stack: 'stack',
     career: 'trayectoria',
     contact: 'contacto',
   },
 
-  status: {
-    completed: 'COMPLETADO',
-    development: 'EN DESARROLLO',
-    integration: 'INTEGRACIÓN INTERNA',
-    mvp: 'MVP LOCAL',
-    engine: 'MOTOR DE CARGA IMPLEMENTADO',
-    production: 'EN PRODUCCIÓN INTERNA',
-  },
+  status: 'EN PRODUCCIÓN',
 
   stack: {
     title: 'Stack tecnológico',
     intro: 'Lo que uso para llevar agentes y automatizaciones a producción.',
     groups: {
       languages: 'Lenguajes',
-      ai: 'Agentes e IA',
+      ai: 'Frameworks de IA',
       web: 'Aplicaciones y automatización',
       cloud: 'Nube, datos e infraestructura',
+      tools: 'Herramientas de IA',
     },
   },
 
@@ -52,9 +45,9 @@ export default {
   },
 
   hero: {
-    role: 'Ingeniero de IA y líder técnico',
+    role: 'Ingeniería de IA y liderazgo técnico',
     place: 'en Medellín, Colombia',
-    lede: 'Llevo agentes y automatizaciones a producción, con evaluación antes de publicar.',
+    lede: 'Diseño la arquitectura y dirijo la entrega de sistemas de IA en producción. Defino cómo se evalúan, se operan y mejoran.',
     cta: 'Ver trayectoria',
     secondary: 'Ver proyectos',
   },
@@ -70,7 +63,7 @@ export default {
     open: 'Ver caso',
     hint: 'Arrastra la cinta o usa los botones.',
     cards: {
-      citoo: { org: 'Citoo', name: 'Agenda y reservas', note: 'En desarrollo' },
+      citoo: { org: 'Citoo', name: 'Agenda y reservas', metric: '5 áreas', note: 'reservas, agenda, catálogo, equipo e inventario' },
       compass: { org: 'Distrivalto', name: 'Compass', metric: 'RAG', note: 'respuestas con citas y permisos' },
       forusguide: { org: 'ForUsAll', name: 'ForUsGuide', metric: '~1,2 min', note: 'primera respuesta en tickets' },
       forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'documentados en el repositorio' },
@@ -81,16 +74,6 @@ export default {
     },
   },
 
-  citoo: {
-    title: 'Citoo',
-    subtitle: 'Proyecto empresarial en desarrollo: agenda y reservas para negocios de servicios.',
-    role: 'Contribuí al desarrollo web, con mejoras de interfaz y pruebas.',
-    featuresLabel: 'Cinco áreas del producto',
-    features: ['Reservas en línea', 'Agenda', 'Catálogo de servicios', 'Equipo', 'Inventario'],
-    cta: 'Visitar citoo.net',
-    alt: 'Agenda del día en Citoo con citas de ejemplo: hora, cliente y servicio, profesional asignado y estado de cada reserva.',
-    caption: 'Vista ilustrativa de la agenda, tomada de citoo.net.',
-  },
 
   projects: {
     title: 'Proyectos',
@@ -102,6 +85,17 @@ export default {
     details: 'Cómo lo hice',
     stack: 'Tecnologías',
     items: {
+      citoo: {
+        name: 'Citoo',
+        org: 'Citoo',
+        context: 'Agenda y reservas para negocios de servicios',
+        summary: 'Producto de agenda y reservas para negocios de servicios. Contribuí al desarrollo web, con mejoras de interfaz y pruebas.',
+        results: [{ figure: '5', text: 'áreas de producto: reservas en línea, agenda, catálogo de servicios, equipo e inventario' }],
+        details: [
+          'Mejoras de interfaz en el desarrollo web del producto.',
+          'Pruebas sobre las funciones en las que contribuí.',
+        ],
+      },
       forusguide: {
         name: 'ForUsGuide',
         org: 'ForUsAll',
@@ -140,7 +134,7 @@ export default {
           'Diseñé y mantuve una plataforma de nueve bots para automatizar operaciones del portal de ForUsAll. La migré a Google Cloud y publiqué su catálogo como herramientas MCP.',
         results: [
           { figure: '9', text: 'bots documentados en el README público' },
-          { figure: '~1.000', text: 'participantes actualizados por lote en un día, según mi CV' },
+          { figure: '~1.000', text: 'participantes actualizados por lotes en un solo día' },
         ],
         details: [
           'Bots con Node.js y Playwright detrás de una cola y una API documentada con OpenAPI.',
@@ -154,14 +148,14 @@ export default {
         org: 'Distrivalto',
         context: 'Equipo comercial, trabajo en equipo',
         summary:
-          'Prototipo interno para que el equipo comercial consulte inventario y catálogo, prepare selecciones de productos y genere borradores de Excel y PDF.',
+          'Portal interno para que el equipo comercial gestione inventario y catálogo, prepare selecciones de productos y genere borradores de Excel y PDF.',
         results: [
-          { text: 'MVP validado en local; la vista previa compartida, las pruebas de usuario y la producción siguen pendientes.' },
+          { text: 'Construido en equipo para el trabajo diario del equipo comercial con inventario y catálogo.' },
         ],
         details: [
           'Consulta de inventario y catálogo con selecciones de productos.',
           'Exportación de borradores a Excel y PDF.',
-          'El cálculo de CBM existe en el prototipo; sus reglas esperan validación del negocio.',
+          'Cálculo de CBM para las selecciones de productos.',
         ],
       },
       holstein: {
@@ -262,13 +256,13 @@ export default {
         org: 'Distrivalto',
         role: 'Ingeniero de IA y líder de automatización',
         period: 'Desde nov. 2025',
-        line: 'Lidero la automatización de compras, ventas, logística y finanzas: arquitectura, entrega, mentoría y revisiones, con Azure, Microsoft Graph y Power Automate.',
+        line: 'Dirijo la automatización de compras, ventas, logística y finanzas: defino la arquitectura, priorizo por impacto y factibilidad, y reviso cada entrega. Llevé las solicitudes de compra del correo a aprobaciones rastreables sobre Azure.',
       },
       {
         org: 'ForUsAll',
         role: 'Ingeniero de IA y cloud',
         period: 'Mar. 2025 a oct. 2026',
-        line: 'Construí sistemas de IA y automatización en producción sobre Google Cloud para asesoría, relación con clientes y operaciones de planes 401(k).',
+        line: 'Diseñé y construí sobre Google Cloud un asistente RAG con citas y casos de referencia, una plataforma de nueve bots y envíos regulatorios con verificación previa. Definí cuándo un caso pasa a revisión humana.',
       },
       {
         org: 'Concentrix, cuenta Supercell',
@@ -289,8 +283,10 @@ export default {
     ],
     leadTitle: 'Liderazgo técnico',
     lead: [
-      { figure: '15+', text: 'personas capacitadas en IA y automatización en Distrivalto' },
+      { figure: '15+', text: 'personas que capacité en IA y automatización en Distrivalto' },
       { figure: '9', text: 'especialistas con quienes construí la base de conocimiento de ForUsGuide' },
+      { text: 'Definí casos de referencia y umbrales de calidad: una versión que empeora no llega a producción.' },
+      { text: 'Convierto restricciones del negocio en pruebas de aceptación, como las de carga en logística y las reglas de precios.' },
       { text: 'Reviso pull requests explicando las decisiones de diseño, para que el equipo las tome por su cuenta la próxima vez.' },
     ],
   },
@@ -305,7 +301,4 @@ export default {
     place: 'Medellín, Colombia',
   },
 
-  footer: {
-    source: 'Código de este sitio',
-  },
 };

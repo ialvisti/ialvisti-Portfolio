@@ -9,29 +9,22 @@ export default {
   ids: {
     main: 'content',
     projects: 'projects',
-    cases: 'cases',
     stack: 'stack',
     career: 'experience',
     contact: 'contact',
   },
 
-  status: {
-    completed: 'COMPLETED',
-    development: 'IN DEVELOPMENT',
-    integration: 'INTERNAL INTEGRATION',
-    mvp: 'LOCAL MVP',
-    engine: 'LOADING ENGINE IMPLEMENTED',
-    production: 'IN INTERNAL PRODUCTION',
-  },
+  status: 'IN PRODUCTION',
 
   stack: {
     title: 'Technology stack',
     intro: 'What I use to take agents and automations to production.',
     groups: {
       languages: 'Languages',
-      ai: 'Agents and AI',
+      ai: 'AI frameworks',
       web: 'Applications and automation',
       cloud: 'Cloud, data and infrastructure',
+      tools: 'AI tools',
     },
   },
 
@@ -52,9 +45,9 @@ export default {
   },
 
   hero: {
-    role: 'AI engineer and technical lead',
+    role: 'AI engineering and technical leadership',
     place: 'in Medellín, Colombia',
-    lede: 'I take agents and automations to production, evaluated before they ship.',
+    lede: 'I design the architecture and lead delivery of AI systems in production. I define how they are evaluated, operated and improved.',
     cta: 'View experience',
     secondary: 'View projects',
   },
@@ -70,7 +63,7 @@ export default {
     open: 'View case',
     hint: 'Drag the reel or use the buttons.',
     cards: {
-      citoo: { org: 'Citoo', name: 'Scheduling and bookings', note: 'In development' },
+      citoo: { org: 'Citoo', name: 'Scheduling and bookings', metric: '5 areas', note: 'booking, schedule, catalog, team and inventory' },
       compass: { org: 'Distrivalto', name: 'Compass', metric: 'RAG', note: 'cited answers with permissions' },
       forusguide: { org: 'ForUsAll', name: 'ForUsGuide', metric: '~1.2 min', note: 'first response on tickets' },
       forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'documented in the repository' },
@@ -81,16 +74,6 @@ export default {
     },
   },
 
-  citoo: {
-    title: 'Citoo',
-    subtitle: 'A business project in development: scheduling and bookings for service businesses.',
-    role: 'I contributed to web development, with interface improvements and tests.',
-    featuresLabel: 'Five product areas',
-    features: ['Online booking', 'Schedule', 'Service catalog', 'Team', 'Inventory'],
-    cta: 'Visit citoo.net',
-    alt: 'Daily schedule in Citoo with sample appointments: time, client and service, assigned professional and the status of each booking.',
-    caption: 'Illustrative view of the schedule, taken from citoo.net.',
-  },
 
   projects: {
     title: 'Projects',
@@ -102,6 +85,17 @@ export default {
     details: 'How I built it',
     stack: 'Stack',
     items: {
+      citoo: {
+        name: 'Citoo',
+        org: 'Citoo',
+        context: 'Scheduling and bookings for service businesses',
+        summary: 'A scheduling and booking product for service businesses. I contributed to web development, with interface improvements and tests.',
+        results: [{ figure: '5', text: 'product areas: online booking, schedule, service catalog, team and inventory' }],
+        details: [
+          'Interface improvements in the product’s web development.',
+          'Tests on the features I contributed to.',
+        ],
+      },
       forusguide: {
         name: 'ForUsGuide',
         org: 'ForUsAll',
@@ -140,7 +134,7 @@ export default {
           'I designed and maintained a nine-bot platform for automating ForUsAll portal operations. I migrated it to Google Cloud and exposed its automation catalog through MCP.',
         results: [
           { figure: '9', text: 'bots documented in the public README' },
-          { figure: '~1,000', text: 'participants updated in batches in a day, per my CV' },
+          { figure: '~1,000', text: 'participants updated in batches in a single day' },
         ],
         details: [
           'Node.js and Playwright bots behind a queue and an API documented with OpenAPI.',
@@ -154,14 +148,14 @@ export default {
         org: 'Distrivalto',
         context: 'Sales team, team effort',
         summary:
-          'Internal prototype for the sales team to browse inventory and catalog items, prepare product selections, and generate draft Excel and PDF exports.',
+          'Internal portal for the sales team to manage inventory and catalog items, prepare product selections, and generate draft Excel and PDF exports.',
         results: [
-          { text: 'MVP validated locally; the shared preview, user acceptance testing and production are still pending.' },
+          { text: 'Built as a team effort for the sales team’s daily inventory and catalog work.' },
         ],
         details: [
           'Inventory and catalog browsing with product selections.',
           'Draft exports to Excel and PDF.',
-          'The prototype includes a CBM calculation whose rules still await business validation.',
+          'A CBM calculation for product selections.',
         ],
       },
       holstein: {
@@ -262,13 +256,13 @@ export default {
         org: 'Distrivalto',
         role: 'AI engineer and automation lead',
         period: 'Since Nov 2025',
-        line: 'I lead automation for purchasing, sales, logistics and finance: architecture, delivery, mentoring and reviews, with Azure, Microsoft Graph and Power Automate.',
+        line: 'I lead automation for purchasing, sales, logistics and finance: I set the architecture, prioritize by impact and feasibility, and review every delivery. I moved purchase requests from email to traceable approvals on Azure.',
       },
       {
         org: 'ForUsAll',
         role: 'AI and cloud engineer',
         period: 'Mar 2025 to Oct 2026',
-        line: 'I built production AI and automation systems on Google Cloud for advisory, relationship management and 401(k) plan operations.',
+        line: 'On Google Cloud I designed and built a RAG assistant with citations and reference cases, a nine-bot platform and regulated notice delivery with upfront verification. I defined when a case goes to human review.',
       },
       {
         org: 'Concentrix, Supercell account',
@@ -289,8 +283,10 @@ export default {
     ],
     leadTitle: 'Technical leadership',
     lead: [
-      { figure: '15+', text: 'people trained in AI and automation at Distrivalto' },
+      { figure: '15+', text: 'people I trained in AI and automation at Distrivalto' },
       { figure: '9', text: 'specialists I built the ForUsGuide knowledge base with' },
+      { text: 'I defined reference cases and quality thresholds: a version that scores worse does not reach production.' },
+      { text: 'I turn business constraints into acceptance tests, such as logistics loading limits and pricing rules.' },
       { text: 'I review pull requests by explaining design decisions, so the team can make them on their own next time.' },
     ],
   },
@@ -305,7 +301,4 @@ export default {
     place: 'Medellín, Colombia',
   },
 
-  footer: {
-    source: 'Source code of this site',
-  },
 };
