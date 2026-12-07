@@ -7,7 +7,7 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => va
 
 initMenu();
 initReel(document.querySelector('[data-reel]'));
-initTrace(document.querySelector('[data-trace]'));
+initLang(document.querySelector('[data-lang]'));
 initFilter(document.querySelector('[data-filter-status]'));
 initCopy(document.querySelector('[data-copy]'));
 initReveal();
@@ -229,14 +229,17 @@ function initReel(root) {
   render();
 }
 
-function initTrace(figure) {
-  if (!figure) return;
-  const status = figure.querySelector('[data-trace-status]');
-  figure.addEventListener('change', () => {
-    const q = figure.querySelector('input[name="trace-q"]:checked')?.value;
-    const s = figure.querySelector('input[name="trace-step"]:checked')?.value;
-    const panel = figure.querySelector(`.trace__panel[data-q="${q}"][data-step="${s}"]`);
-    if (panel && status) status.textContent = panel.dataset.announce;
+// El selector de idioma es un <details> nativo; aquí solo se cierra con Escape o al tocar fuera.
+function initLang(details) {
+  if (!details) return;
+  document.addEventListener('click', (event) => {
+    if (details.open && !details.contains(event.target)) details.open = false;
+  });
+  details.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && details.open) {
+      details.open = false;
+      details.querySelector('summary').focus();
+    }
   });
 }
 

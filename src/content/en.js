@@ -10,18 +10,40 @@ export default {
     main: 'content',
     projects: 'projects',
     cases: 'cases',
-    simulation: 'simulation',
+    stack: 'stack',
     career: 'experience',
     contact: 'contact',
   },
 
-  completed: 'COMPLETED',
+  status: {
+    completed: 'COMPLETED',
+    development: 'IN DEVELOPMENT',
+    integration: 'INTERNAL INTEGRATION',
+    mvp: 'LOCAL MVP',
+    engine: 'LOADING ENGINE IMPLEMENTED',
+    production: 'IN INTERNAL PRODUCTION',
+  },
+
+  stack: {
+    title: 'Technology stack',
+    intro: 'What I use to take agents and automations to production.',
+    groups: {
+      languages: 'Languages',
+      ai: 'Agents and AI',
+      web: 'Applications and automation',
+      cloud: 'Cloud, data and infrastructure',
+    },
+  },
 
   ui: {
     skip: 'Skip to content',
     home: 'Iván Alvis, home',
     navLabel: 'Main',
     menu: 'Menu',
+    brand: 'Portfolio',
+    stack: 'Stack',
+    langLabel: 'Language',
+    langShort: 'Language:',
     projects: 'Projects',
     career: 'Experience',
     contact: 'Contact',
@@ -33,8 +55,8 @@ export default {
     role: 'AI engineer and technical lead',
     place: 'in Medellín, Colombia',
     lede: 'I take agents and automations to production, evaluated before they ship.',
-    cta: 'View projects',
-    secondary: 'Email me',
+    cta: 'View experience',
+    secondary: 'View projects',
   },
 
   reel: {
@@ -48,105 +70,24 @@ export default {
     open: 'View case',
     hint: 'Drag the reel or use the buttons.',
     cards: {
-      citoo: { org: 'Citoo', name: 'Scheduling and bookings', note: '5 product areas' },
+      citoo: { org: 'Citoo', name: 'Scheduling and bookings', note: 'In development' },
+      compass: { org: 'Distrivalto', name: 'Compass', metric: 'RAG', note: 'cited answers with permissions' },
       forusguide: { org: 'ForUsAll', name: 'ForUsGuide', metric: '~1.2 min', note: 'first response on tickets' },
-      'knowledge-desk': { org: 'Own project', name: 'Knowledge Desk', note: '337 tests passed' },
+      forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'documented in the repository' },
+      holstein: { org: 'Distrivalto', name: 'B2B pricing calculator', metric: '187+', note: 'golden tests in CI' },
       purchasing: { org: 'Distrivalto', name: 'Purchase orders', metric: '200+', note: 'automated tests in CI' },
       sourcedesk: { org: 'Distrivalto', name: 'SourceDesk', metric: 'Offline', note: 'IndexedDB and Supabase' },
       sar: { org: 'ForUsAll', name: 'SAR notices', metric: '480+', note: 'plans processed' },
     },
   },
 
-  simulation: {
-    title: 'How an agent decides',
-    intro:
-      'Retrieve, verify, then answer or escalate: the pattern I applied in ForUsGuide, shown here as a simulation you can step through.',
-  },
-
-  trace: {
-    title: 'An agent trace',
-    tag: 'Simulation',
-    questionsLegend: 'Sample question',
-    questionPrefix: 'Question:',
-    stepsLegend: 'Trace step',
-    steps: { retrieve: 'Retrieve', verify: 'Verify', answer: 'Answer', handoff: 'Escalate' },
-    stepOf: 'Step {n} of 3',
-    pass: 'Passes:',
-    fail: 'Fails:',
-    decision: 'Decision:',
-    score: 'Similarity',
-    sources: 'Sources',
-    caption:
-      'A simulation of how an agent retrieves sources, verifies them and decides whether to answer or escalate. Questions, documents and values are fictional.',
-    scenarios: {
-      a: {
-        label: 'Covered',
-        question: 'How long do I have to claim a travel refund, and where do I do it?',
-        retrieve: {
-          lead: '3 passages from 3 documents',
-          hits: [
-            { src: 'travel-policy.md §4', text: 'Refunds are claimed within 15 days of your return.', score: 0.82 },
-            { src: 'expenses-portal.md §2', text: 'Requests are created under Expenses, New request.', score: 0.74 },
-            { src: 'per-diem-faq.md #7', text: 'Cash advances do not change the refund deadline.', score: 0.61 },
-          ],
-        },
-        verify: {
-          lead: '3 of 3 checks passed',
-          checks: [
-            { ok: true, text: 'Every claim has a source' },
-            { ok: true, text: 'Covers both parts of the question' },
-            { ok: true, text: 'Confidence 0.86 against a 0.70 threshold' },
-          ],
-          decision: 'answer',
-        },
-        outcome: {
-          type: 'answer',
-          lead: 'Answer with 2 citations',
-          text: 'You have 15 days from your return. Create the request under Expenses, New request.',
-          cites: ['travel-policy.md §4', 'expenses-portal.md §2'],
-        },
-      },
-      b: {
-        label: 'Not covered',
-        question: 'Will I be refunded for a flight I changed because of a medical emergency?',
-        retrieve: {
-          lead: '2 passages, low similarity',
-          hits: [
-            { src: 'travel-policy.md §6', text: 'Flight changes require prior approval.', score: 0.58 },
-            { src: 'per-diem-faq.md #3', text: 'Exceptions are approved by Compensation.', score: 0.52 },
-          ],
-        },
-        verify: {
-          lead: '1 of 3 checks passed',
-          checks: [
-            { ok: true, text: 'Cited sources exist and are current' },
-            { ok: false, text: 'No source covers medical emergencies' },
-            { ok: false, text: 'Confidence 0.41 below a 0.70 threshold' },
-          ],
-          decision: 'escalate',
-        },
-        outcome: {
-          type: 'handoff',
-          lead: 'Case handed to a specialist',
-          rows: [
-            ['Queue', 'Compensation'],
-            ['Reason', 'Exception with no published policy'],
-            ['Confidence', '0.41, threshold 0.70'],
-            ['Attached', 'The question and the 2 sources reviewed'],
-          ],
-          note: 'To the user: “A specialist will review your case. They already have your question and the sources checked.”',
-        },
-      },
-    },
-  },
-
   citoo: {
     title: 'Citoo',
-    subtitle: 'Scheduling and bookings for service businesses.',
+    subtitle: 'A business project in development: scheduling and bookings for service businesses.',
     role: 'I contributed to web development, with interface improvements and tests.',
     featuresLabel: 'Five product areas',
     features: ['Online booking', 'Schedule', 'Service catalog', 'Team', 'Inventory'],
-    cta: 'Discover Citoo',
+    cta: 'Visit citoo.net',
     alt: 'Daily schedule in Citoo with sample appointments: time, client and service, assigned professional and the status of each booking.',
     caption: 'Illustrative view of the schedule, taken from citoo.net.',
   },
@@ -175,23 +116,94 @@ export default {
           'Traces of every decision (prompt version, tools, latency and cost) in Cloud Logging and BigQuery.',
         ],
       },
-      'knowledge-desk': {
-        name: 'Knowledge Desk',
-        org: 'Own project',
-        context: 'Public repository',
+      compass: {
+        name: 'Distrivalto Compass',
+        org: 'Distrivalto',
+        context: 'Internal knowledge assistant',
         summary:
-          'A documentation assistant in Spanish that answers with citations and shows corpus coverage for each query.',
+          'Internal knowledge assistant for Distrivalto projects. I implemented source-backed answers and project-level access, and integrated usage guides into the Valto AI Suite chat.',
         results: [
-          { figure: '337', text: 'automated tests passed (194 API and 143 interface), per the local verification of 3 November 2026' },
+          { text: 'Internal integration delivered: the Compass widget runs inside Valto AI Suite, the internal platform of AI tools.' },
         ],
         details: [
-          'Switches between asking questions and reviewing the source documents.',
-          'Each answer states its coverage and links the citations behind it.',
-          'My own contribution: downloading documents and sources from the interface.',
+          'Retrieval with source citations and access control per organization and project.',
+          'An API with streaming responses, conversation history and user feedback.',
+          'A reusable chat widget, with tests on the Valto AI Suite integration.',
+          'In Valto AI Suite I also helped integrate project guides and help search.',
         ],
-        links: { repo: 'View repository', report: 'View test report', commit: 'View my commit' },
-        alt: 'A demo query answered in Knowledge Desk: high coverage, key points and the source document used.',
-        caption: 'Demo query, interface in Spanish: 6 passages retrieved from 1 document.',
+      },
+      forusbots: {
+        name: 'ForUsBots',
+        org: 'ForUsAll',
+        context: 'Operations automation',
+        summary:
+          'I designed and maintained a nine-bot platform for automating ForUsAll portal operations. I migrated it to Google Cloud and exposed its automation catalog through MCP.',
+        results: [
+          { figure: '9', text: 'bots documented in the public README' },
+          { figure: '~1,000', text: 'participants updated in batches in a day, per my CV' },
+        ],
+        details: [
+          'Node.js and Playwright bots behind a queue and an API documented with OpenAPI.',
+          'Every run leaves evidence and metrics to review what the bot did.',
+          'Migration to Google Cloud with Cloud Run, and the automation catalog exposed through MCP.',
+        ],
+        links: { repo: 'View repository', pr: 'View pull request' },
+      },
+      b2b: {
+        name: 'B2B inventory portal',
+        org: 'Distrivalto',
+        context: 'Sales team, team effort',
+        summary:
+          'Internal prototype for the sales team to browse inventory and catalog items, prepare product selections, and generate draft Excel and PDF exports.',
+        results: [
+          { text: 'MVP validated locally; the shared preview, user acceptance testing and production are still pending.' },
+        ],
+        details: [
+          'Inventory and catalog browsing with product selections.',
+          'Draft exports to Excel and PDF.',
+          'The prototype includes a CBM calculation whose rules still await business validation.',
+        ],
+      },
+      holstein: {
+        name: 'Holstein B2B pricing calculator',
+        org: 'Distrivalto',
+        context: 'Sales and pricing',
+        summary:
+          'I led delivery and built the pricing engine that helps sales quote from a catalog of around 5,000 SKUs.',
+        results: [
+          { figure: '187+', text: 'golden tests in CI verifying the pricing rules' },
+          { figure: '~5,000', text: 'SKUs in the catalog it quotes' },
+        ],
+        details: [
+          'A pricing engine whose rules the team and sales verified.',
+          'Authenticated access with Microsoft Entra ID and the catalog from Plytix.',
+          'A separate project from the B2B portal: this one handles quotes and prices.',
+        ],
+      },
+      containers: {
+        name: 'Container consolidation',
+        org: 'Distrivalto',
+        context: 'Logistics',
+        summary:
+          'I turned logistics loading constraints into acceptance tests and implemented repacking to check payload limits.',
+        results: [{ text: 'The tool proposes loading plans with a 3D preview.' }],
+        details: [
+          'Logistics constraints written as acceptance tests.',
+          'Repacking that respects the container’s weight limits.',
+          'A 3D preview of the loading plan with Three.js.',
+        ],
+      },
+      claims: {
+        name: 'Claims portal',
+        org: 'Distrivalto',
+        context: 'Product quality',
+        summary:
+          'Portal for tracking product quality claims across customers, Distrivalto and factories. I implemented a read-only automation integration and added English factory sheets.',
+        results: [{ text: 'My improvements are part of the internal production release.' }],
+        details: [
+          'A read-only integration so automations can look up claims.',
+          'English factory sheets for suppliers.',
+        ],
       },
       purchasing: {
         name: 'Purchase requests and orders',
@@ -239,10 +251,7 @@ export default {
       },
     },
     more: {
-      label: 'Also on GitHub',
-      name: 'SC Productivity Tracker',
-      text: 'a Chrome extension that records operational metrics to improve traceability. It counts 4 interaction types (response, resolution, reopening and rejection), each with its own control.',
-      profile: 'All my public code',
+      profile: 'My public code on GitHub',
     },
   },
 

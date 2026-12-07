@@ -10,18 +10,40 @@ export default {
     main: 'contenido',
     projects: 'proyectos',
     cases: 'casos',
-    simulation: 'simulacion',
+    stack: 'stack',
     career: 'trayectoria',
     contact: 'contacto',
   },
 
-  completed: 'COMPLETADO',
+  status: {
+    completed: 'COMPLETADO',
+    development: 'EN DESARROLLO',
+    integration: 'INTEGRACIÓN INTERNA',
+    mvp: 'MVP LOCAL',
+    engine: 'MOTOR DE CARGA IMPLEMENTADO',
+    production: 'EN PRODUCCIÓN INTERNA',
+  },
+
+  stack: {
+    title: 'Stack tecnológico',
+    intro: 'Lo que uso para llevar agentes y automatizaciones a producción.',
+    groups: {
+      languages: 'Lenguajes',
+      ai: 'Agentes e IA',
+      web: 'Aplicaciones y automatización',
+      cloud: 'Nube, datos e infraestructura',
+    },
+  },
 
   ui: {
     skip: 'Saltar al contenido',
     home: 'Iván Alvis, inicio',
     navLabel: 'Principal',
     menu: 'Menú',
+    brand: 'Portafolio',
+    stack: 'Stack',
+    langLabel: 'Idioma',
+    langShort: 'Idioma:',
     projects: 'Proyectos',
     career: 'Trayectoria',
     contact: 'Contacto',
@@ -33,8 +55,8 @@ export default {
     role: 'Ingeniero de IA y líder técnico',
     place: 'en Medellín, Colombia',
     lede: 'Llevo agentes y automatizaciones a producción, con evaluación antes de publicar.',
-    cta: 'Ver proyectos',
-    secondary: 'Escribirme',
+    cta: 'Ver trayectoria',
+    secondary: 'Ver proyectos',
   },
 
   reel: {
@@ -48,105 +70,24 @@ export default {
     open: 'Ver caso',
     hint: 'Arrastra la cinta o usa los botones.',
     cards: {
-      citoo: { org: 'Citoo', name: 'Agenda y reservas', note: '5 áreas de producto' },
+      citoo: { org: 'Citoo', name: 'Agenda y reservas', note: 'En desarrollo' },
+      compass: { org: 'Distrivalto', name: 'Compass', metric: 'RAG', note: 'respuestas con citas y permisos' },
       forusguide: { org: 'ForUsAll', name: 'ForUsGuide', metric: '~1,2 min', note: 'primera respuesta en tickets' },
-      'knowledge-desk': { org: 'Proyecto propio', name: 'Knowledge Desk', note: '337 pruebas aprobadas' },
+      forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'documentados en el repositorio' },
+      holstein: { org: 'Distrivalto', name: 'Calculadora B2B', metric: '187+', note: 'pruebas de referencia en CI' },
       purchasing: { org: 'Distrivalto', name: 'Órdenes de compra', metric: '200+', note: 'pruebas automatizadas en CI' },
       sourcedesk: { org: 'Distrivalto', name: 'SourceDesk', metric: 'Offline', note: 'IndexedDB y Supabase' },
       sar: { org: 'ForUsAll', name: 'Avisos SAR', metric: '480+', note: 'planes procesados' },
     },
   },
 
-  simulation: {
-    title: 'Cómo decide un agente',
-    intro:
-      'Recuperar, verificar y luego responder o escalar: el patrón que apliqué en ForUsGuide, aquí como simulación que puedes recorrer paso a paso.',
-  },
-
-  trace: {
-    title: 'Traza de un agente',
-    tag: 'Simulación',
-    questionsLegend: 'Pregunta de ejemplo',
-    questionPrefix: 'Pregunta:',
-    stepsLegend: 'Paso de la traza',
-    steps: { retrieve: 'Recuperar', verify: 'Verificar', answer: 'Responder', handoff: 'Escalar' },
-    stepOf: 'Paso {n} de 3',
-    pass: 'Cumple:',
-    fail: 'No cumple:',
-    decision: 'Decisión:',
-    score: 'Afinidad',
-    sources: 'Fuentes',
-    caption:
-      'Simulación de cómo un agente recupera fuentes, las verifica y decide si responder o escalar. Preguntas, documentos y valores son ficticios.',
-    scenarios: {
-      a: {
-        label: 'Con fuente',
-        question: '¿Hasta cuándo puedo pedir el reembolso de un viaje y dónde lo hago?',
-        retrieve: {
-          lead: '3 fragmentos de 3 documentos',
-          hits: [
-            { src: 'politica-viajes.md §4', text: 'El reembolso se pide dentro de los 15 días siguientes al regreso.', score: 0.82 },
-            { src: 'portal-gastos.md §2', text: 'Las solicitudes se crean en Gastos, Nueva solicitud.', score: 0.74 },
-            { src: 'faq-viaticos.md #7', text: 'Los anticipos no cambian el plazo de reembolso.', score: 0.61 },
-          ],
-        },
-        verify: {
-          lead: '3 de 3 comprobaciones superadas',
-          checks: [
-            { ok: true, text: 'Cada afirmación tiene una fuente' },
-            { ok: true, text: 'Cubre las 2 partes de la pregunta' },
-            { ok: true, text: 'Confianza 0,86 sobre un umbral de 0,70' },
-          ],
-          decision: 'responder',
-        },
-        outcome: {
-          type: 'answer',
-          lead: 'Respuesta con 2 citas',
-          text: 'Tienes 15 días desde tu regreso. Crea la solicitud en Gastos, Nueva solicitud.',
-          cites: ['politica-viajes.md §4', 'portal-gastos.md §2'],
-        },
-      },
-      b: {
-        label: 'Sin cobertura',
-        question: '¿Me reembolsan un vuelo que cambié por una emergencia médica?',
-        retrieve: {
-          lead: '2 fragmentos con afinidad baja',
-          hits: [
-            { src: 'politica-viajes.md §6', text: 'Los cambios de vuelo requieren aprobación previa.', score: 0.58 },
-            { src: 'faq-viaticos.md #3', text: 'Las excepciones las aprueba Compensación.', score: 0.52 },
-          ],
-        },
-        verify: {
-          lead: '1 de 3 comprobaciones superadas',
-          checks: [
-            { ok: true, text: 'Las fuentes citadas existen y están vigentes' },
-            { ok: false, text: 'Ninguna fuente cubre emergencias médicas' },
-            { ok: false, text: 'Confianza 0,41 bajo un umbral de 0,70' },
-          ],
-          decision: 'escalar',
-        },
-        outcome: {
-          type: 'handoff',
-          lead: 'Caso derivado a un especialista',
-          rows: [
-            ['Cola', 'Compensación'],
-            ['Motivo', 'Excepción sin política publicada'],
-            ['Confianza', '0,41, umbral 0,70'],
-            ['Adjunta', 'La pregunta y las 2 fuentes revisadas'],
-          ],
-          note: 'Al usuario: “Un especialista revisará tu caso. Ya tiene tu pregunta y las fuentes consultadas.”',
-        },
-      },
-    },
-  },
-
   citoo: {
     title: 'Citoo',
-    subtitle: 'Agenda y reservas para negocios de servicios.',
+    subtitle: 'Proyecto empresarial en desarrollo: agenda y reservas para negocios de servicios.',
     role: 'Contribuí al desarrollo web, con mejoras de interfaz y pruebas.',
     featuresLabel: 'Cinco áreas del producto',
     features: ['Reservas en línea', 'Agenda', 'Catálogo de servicios', 'Equipo', 'Inventario'],
-    cta: 'Conocer Citoo',
+    cta: 'Visitar citoo.net',
     alt: 'Agenda del día en Citoo con citas de ejemplo: hora, cliente y servicio, profesional asignado y estado de cada reserva.',
     caption: 'Vista ilustrativa de la agenda, tomada de citoo.net.',
   },
@@ -175,23 +116,94 @@ export default {
           'Trazas de cada decisión (versión de prompt, herramientas, latencia y costo) en Cloud Logging y BigQuery.',
         ],
       },
-      'knowledge-desk': {
-        name: 'Knowledge Desk',
-        org: 'Proyecto propio',
-        context: 'Repositorio público',
+      compass: {
+        name: 'Distrivalto Compass',
+        org: 'Distrivalto',
+        context: 'Asistente interno de conocimiento',
         summary:
-          'Asistente de documentación en español que responde con citas y muestra la cobertura del corpus en cada consulta.',
+          'Asistente interno de conocimiento para los proyectos de Distrivalto. Implementé respuestas con citas y acceso por proyecto, e integré guías de uso en el chat de Valto AI Suite.',
         results: [
-          { figure: '337', text: 'pruebas automáticas aprobadas (194 de API y 143 de interfaz), según la verificación local del 3 de noviembre de 2026' },
+          { text: 'Integración interna entregada: el widget de Compass funciona dentro de Valto AI Suite, la plataforma interna de herramientas de IA.' },
         ],
         details: [
-          'Alterna entre consultar y revisar los documentos fuente.',
-          'Cada respuesta indica su cobertura y enlaza las citas que la respaldan.',
-          'Mi contribución propia: la descarga de documentos y fuentes desde la interfaz.',
+          'Recuperación con citas a las fuentes y control de acceso por organización y proyecto.',
+          'API con respuestas en streaming, historial de conversación y feedback de los usuarios.',
+          'Widget de chat reutilizable, con pruebas sobre la integración en Valto AI Suite.',
+          'En Valto AI Suite también ayudé a integrar las guías de proyectos y la búsqueda de ayuda.',
         ],
-        links: { repo: 'Ver repositorio', report: 'Ver informe de pruebas', commit: 'Ver mi commit' },
-        alt: 'Consulta de demostración respondida en Knowledge Desk: cobertura alta, puntos clave y la fuente documental usada.',
-        caption: 'Consulta de demostración: 6 fragmentos recuperados de 1 documento.',
+      },
+      forusbots: {
+        name: 'ForUsBots',
+        org: 'ForUsAll',
+        context: 'Automatización de operaciones',
+        summary:
+          'Diseñé y mantuve una plataforma de nueve bots para automatizar operaciones del portal de ForUsAll. La migré a Google Cloud y publiqué su catálogo como herramientas MCP.',
+        results: [
+          { figure: '9', text: 'bots documentados en el README público' },
+          { figure: '~1.000', text: 'participantes actualizados por lote en un día, según mi CV' },
+        ],
+        details: [
+          'Bots con Node.js y Playwright detrás de una cola y una API documentada con OpenAPI.',
+          'Cada ejecución deja evidencias y métricas para revisar qué hizo el bot.',
+          'Migración a Google Cloud con Cloud Run y catálogo de automatizaciones expuesto por MCP.',
+        ],
+        links: { repo: 'Ver repositorio', pr: 'Ver pull request' },
+      },
+      b2b: {
+        name: 'Portal B2B de inventario',
+        org: 'Distrivalto',
+        context: 'Equipo comercial, trabajo en equipo',
+        summary:
+          'Prototipo interno para que el equipo comercial consulte inventario y catálogo, prepare selecciones de productos y genere borradores de Excel y PDF.',
+        results: [
+          { text: 'MVP validado en local; la vista previa compartida, las pruebas de usuario y la producción siguen pendientes.' },
+        ],
+        details: [
+          'Consulta de inventario y catálogo con selecciones de productos.',
+          'Exportación de borradores a Excel y PDF.',
+          'El cálculo de CBM existe en el prototipo; sus reglas esperan validación del negocio.',
+        ],
+      },
+      holstein: {
+        name: 'Calculadora B2B de Holstein',
+        org: 'Distrivalto',
+        context: 'Ventas y precios',
+        summary:
+          'Lideré la entrega y construí el motor de precios que ayuda a ventas a preparar cotizaciones para un catálogo de unos 5.000 SKU.',
+        results: [
+          { figure: '187+', text: 'pruebas de referencia en CI que verifican las reglas de precios' },
+          { figure: '~5.000', text: 'SKU en el catálogo que cotiza' },
+        ],
+        details: [
+          'Motor de precios con reglas verificadas por el equipo y por ventas.',
+          'Acceso autenticado con Microsoft Entra ID y catálogo desde Plytix.',
+          'Es un proyecto distinto del portal B2B: aquí se cotiza y se calculan precios.',
+        ],
+      },
+      containers: {
+        name: 'Optimizador de contenedores',
+        org: 'Distrivalto',
+        context: 'Logística',
+        summary:
+          'Convertí las restricciones de carga de logística en pruebas de aceptación e implementé un reempaque que verifica los límites de peso.',
+        results: [{ text: 'La herramienta propone planes de carga con una vista 3D.' }],
+        details: [
+          'Restricciones de logística escritas como pruebas de aceptación.',
+          'Reempaque que respeta los límites de peso del contenedor.',
+          'Vista 3D del plan de carga con Three.js.',
+        ],
+      },
+      claims: {
+        name: 'Portal de reclamos',
+        org: 'Distrivalto',
+        context: 'Calidad de producto',
+        summary:
+          'Portal de seguimiento de reclamos de calidad entre clientes, Distrivalto y fábricas. Implementé una integración de consulta para automatizaciones y habilité fichas de fábrica en inglés.',
+        results: [{ text: 'Mis mejoras forman parte de la entrega interna en producción.' }],
+        details: [
+          'Integración de solo lectura para que las automatizaciones consulten los reclamos.',
+          'Fichas de fábrica en inglés para los proveedores.',
+        ],
       },
       purchasing: {
         name: 'Solicitudes y órdenes de compra',
@@ -239,10 +251,7 @@ export default {
       },
     },
     more: {
-      label: 'También en GitHub',
-      name: 'SC Productivity Tracker',
-      text: 'extensión de Chrome que registra métricas operativas para mejorar la trazabilidad. Cuenta 4 tipos de interacción (respuesta, resolución, reapertura y rechazo), cada uno con su control.',
-      profile: 'Todo mi código público',
+      profile: 'Mi código público en GitHub',
     },
   },
 

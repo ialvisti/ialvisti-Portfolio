@@ -47,8 +47,9 @@ export default defineConfig({
     target: 'es2020',
     rolldownOptions: {
       input: {
-        es: root('./index.html'),
-        en: root('./en/index.html'),
+        en: root('./index.html'),
+        es: root('./es/index.html'),
+        legacyEn: root('./en/index.html'),
       },
     },
   },

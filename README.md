@@ -1,7 +1,9 @@
 # Portafolio de Iván Alvis
 
 Sitio estático de Iván Alvis Tijaro, ingeniero de IA y líder técnico en Medellín, Colombia.
-Español en `/` e inglés en `/en/`, ambos prerenderizados como HTML semántico desde los mismos datos.
+Inglés en `/` y español en `/es/`, ambos prerenderizados como HTML semántico desde los mismos datos.
+`/en/` es una redirección estática a `/` (con `noindex` y canonical a la raíz) para enlaces antiguos.
+La cabecera incluye un selector de idioma con `<details>` nativo que funciona sin JavaScript.
 
 URL prevista: https://ivan-alvis-portfolio.onrender.com/
 
@@ -21,13 +23,16 @@ npm run preview # sirve dist/ en local
 - `src/content/site.js`: datos sin idioma (enlaces, orden de proyectos, imágenes).
 - `src/content/es.js` y `src/content/en.js`: textos de cada idioma, con la misma forma.
 - `src/render/page.js`: plantilla única que genera cada página.
-- `vite.config.js`: plugin que sustituye el marcador de `index.html` y `en/index.html` por la página generada, y emite `sitemap.xml` y `robots.txt`.
+- `vite.config.js`: plugin que sustituye el marcador de `index.html` (inglés) y `es/index.html` (español) por la página generada, y emite `sitemap.xml` y `robots.txt`.
 - `src/styles/main.css`: tokens y estilos.
 - `src/main.js`: mejoras progresivas (cinta 3D del hero, menú, anuncios accesibles, copiar correo, revelados).
-- `src/assets/`: fuentes autoalojadas (licencias OFL incluidas) y capturas públicas de Citoo y Knowledge Desk.
+- `src/assets/`: fuentes autoalojadas (licencias OFL incluidas) y la captura pública de Citoo.
+- `src/assets/stack/`: logos SVG de la sección de stack, de Devicon (MIT) y Simple Icons (CC0).
+  Procedencia exacta en `src/assets/stack/SOURCES.md` y licencias junto a los archivos.
+  Las marcas pertenecen a sus dueños y solo identifican tecnologías usadas.
 
 Sin JavaScript la página conserva todo el contenido: la cinta del hero es una fila desplazable,
-el menú usa popover nativo y el panel de trazas y el filtro funcionan con radios y `:has()`.
+el menú usa popover nativo y el filtro de proyectos funciona con radios y `:has()`.
 Con `prefers-reduced-motion` la cinta no gira sola y se maneja con los botones o arrastrando.
 
 Para cambiar el dominio de canonical, hreflang y sitemap, define `SITE_URL` al construir.

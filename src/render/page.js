@@ -2,12 +2,11 @@
 // Lo usa el plugin de Vite (vite.config.js) tanto en desarrollo como en build.
 
 import { html, raw } from './html.js';
-import { site, locales, projects, filters, extraCode, citooImage, reel } from '../content/site.js';
+import { site, locales, projects, filters, citooImage, reel, stack } from '../content/site.js';
 import es from '../content/es.js';
 import en from '../content/en.js';
 
 const copy = { es, en };
-const STEPS = ['retrieve', 'verify', 'outcome'];
 
 const absolute = (path) => `${site.url}${path}`;
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
@@ -15,12 +14,6 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => va
 const icon = {
   menu: raw(
     '<svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-  ),
-  pass: raw(
-    '<svg class="icon check__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  ),
-  fail: raw(
-    '<svg class="icon check__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>',
   ),
   prev: raw(
     '<svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -49,10 +42,10 @@ ${head(ctx)}
 ${header(ctx)}
 <main id="${t.ids.main}" tabindex="-1">
 ${hero(ctx)}
+${career(ctx)}
 ${citoo(ctx)}
 ${projectList(ctx)}
-${simulation(ctx)}
-${career(ctx)}
+${stackSection(ctx)}
 ${contact(ctx)}
 </main>
 ${footer(ctx)}
@@ -84,7 +77,7 @@ function head({ t, loc, other }) {
 <link rel="canonical" href="${absolute(loc.path)}">
 <link rel="alternate" hreflang="es" href="${absolute(locales.es.path)}">
 <link rel="alternate" hreflang="en" href="${absolute(locales.en.path)}">
-<link rel="alternate" hreflang="x-default" href="${absolute(locales.es.path)}">
+<link rel="alternate" hreflang="x-default" href="${absolute(locales.en.path)}">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${t.meta.title}">
@@ -105,27 +98,41 @@ function head({ t, loc, other }) {
 <script type="application/ld+json">${raw(jsonLd)}</script>`;
 }
 
-function header({ t, loc, other }) {
+function header({ t, loc }) {
   return html`<a class="skip-link" href="#${t.ids.main}">${t.ui.skip}</a>
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="wordmark" href="${loc.path}"><span class="wordmark__mark" aria-hidden="true">IA</span><span class="wordmark__name">${site.name}</span></a>
-    <nav class="site-nav" aria-label="${t.ui.navLabel}">
-      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">${icon.menu}<span>${t.ui.menu}</span></button>
-      <ul class="site-menu" id="site-menu" popover>
-        <li><a class="site-menu__link" href="#${t.ids.projects}">${t.ui.projects}</a></li>
-        <li><a class="site-menu__link" href="#${t.ids.career}">${t.ui.career}</a></li>
-        <li><a class="site-menu__link" href="${locales[other].path}" hreflang="${other}" lang="${other}">${t.ui.switchLabel}</a></li>
-        <li><a class="site-menu__link site-menu__action" href="#${t.ids.contact}">${t.ui.contact}</a></li>
-      </ul>
-    </nav>
+    <a class="wordmark" href="${loc.path}">${t.ui.brand}</a>
+    <div class="site-header__tools">
+      ${languageSelector({ t, loc })}
+      <nav class="site-nav" aria-label="${t.ui.navLabel}">
+        <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">${icon.menu}<span>${t.ui.menu}</span></button>
+        <ul class="site-menu" id="site-menu" popover>
+          <li><a class="site-menu__link" href="#${t.ids.career}">${t.ui.career}</a></li>
+          <li><a class="site-menu__link" href="#${t.ids.projects}">${t.ui.projects}</a></li>
+          <li><a class="site-menu__link" href="#${t.ids.stack}">${t.ui.stack}</a></li>
+          <li><a class="site-menu__link site-menu__action" href="#${t.ids.contact}">${t.ui.contact}</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
 </header>`;
 }
 
+// Selector de idioma con <details> nativo: funciona sin JS y marca el idioma actual.
+function languageSelector({ t, loc }) {
+  return html`<details class="lang" data-lang>
+        <summary class="lang__summary"><span class="visually-hidden">${t.ui.langLabel}: </span><span class="lang__word" aria-hidden="true">${t.ui.langShort}</span> ${loc.lang.toUpperCase()}</summary>
+        <ul class="lang__list" role="list">${Object.values(locales).map(
+          (l) => html`
+          <li><a class="lang__link" href="${l.path}" hreflang="${l.lang}" lang="${l.lang}"${l.lang === loc.lang ? raw(' aria-current="page"') : ''}>${l.name}</a></li>`,
+        )}
+        </ul>
+      </details>`;
+}
+
 const images = {
   citoo: citooImage,
-  'knowledge-desk': projects.find((p) => p.id === 'knowledge-desk').image,
 };
 
 function hero(ctx) {
@@ -171,8 +178,8 @@ function hero(ctx) {
       <p class="hero__lede">${t.hero.lede}</p>
     </div>
     <p class="hero__actions">
-      <a class="button button--ivory" href="#${t.ids.projects}">${t.hero.cta}</a>
-      <a class="text-link text-link--ivory" href="#${t.ids.contact}">${t.hero.secondary}</a>
+      <a class="button button--ivory" href="#${t.ids.career}">${t.hero.cta}</a>
+      <a class="text-link text-link--ivory" href="#${t.ids.projects}">${t.hero.secondary}</a>
     </p>
     <div class="reel__controls" data-reel-controls hidden>
       <button class="reel__button" type="button" data-reel-prev aria-label="${r.prev}">${icon.prev}</button>
@@ -186,122 +193,12 @@ function hero(ctx) {
 </section>`;
 }
 
-function simulation(ctx) {
-  const s = ctx.t.simulation;
-  return html`<section class="simulation" id="${ctx.t.ids.simulation}">
-  <div class="wrap simulation__grid">
-    <div class="simulation__head" data-reveal>
-      <h2 class="section-title">${s.title}</h2>
-      <p class="section-intro">${s.intro}</p>
-    </div>
-${trace(ctx)}
-  </div>
-</section>`;
-}
-
-function trace({ t, lang }) {
-  const tr = t.trace;
-  const score = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const scenarioKeys = Object.keys(tr.scenarios);
-
-  const stepName = (step, scenario) =>
-    step === 'outcome' ? tr.steps[scenario.outcome.type] : tr.steps[step];
-
-  const panelBody = (step, s) => {
-    if (step === 'retrieve') {
-      return html`<p class="panel__lead">${s.retrieve.lead}</p>
-        <ol class="hits">${s.retrieve.hits.map(
-          (hit) => html`
-          <li class="hit">
-            <code class="hit__src">${hit.src}</code>
-            <span class="hit__text">“${hit.text}”</span>
-            <span class="hit__score" style="--score: ${hit.score}"><span class="visually-hidden">${tr.score} </span>${score.format(hit.score)}</span>
-          </li>`,
-        )}
-        </ol>`;
-    }
-    if (step === 'verify') {
-      return html`<p class="panel__lead">${s.verify.lead}</p>
-        <ul class="checks">${s.verify.checks.map(
-          (check) => html`
-          <li class="check ${check.ok ? 'check--pass' : 'check--fail'}">${check.ok ? icon.pass : icon.fail}<span><span class="visually-hidden">${check.ok ? tr.pass : tr.fail} </span>${check.text}</span></li>`,
-        )}
-        </ul>
-        <p class="panel__decision">${tr.decision} <strong>${s.verify.decision}</strong></p>`;
-    }
-    const o = s.outcome;
-    if (o.type === 'answer') {
-      return html`<p class="panel__lead">${o.lead}</p>
-        <div class="answer">
-          <p>${o.text} ${o.cites.map((_, i) => html`<sup class="answer__cite">[${i + 1}]</sup>`)}</p>
-        </div>
-        <p class="sources__label">${tr.sources}</p>
-        <ol class="sources">${o.cites.map((cite) => html`<li><code>${cite}</code></li>`)}</ol>`;
-    }
-    return html`<p class="panel__lead">${o.lead}</p>
-        <dl class="handoff">${o.rows.map(([key, value]) => html`<div class="handoff__row"><dt>${key}</dt><dd>${value}</dd></div>`)}</dl>
-        <p class="panel__note">${o.note}</p>`;
-  };
-
-  const announce = (step, s, n) => {
-    const detail = step === 'retrieve' ? s.retrieve.lead : step === 'verify' ? `${s.verify.lead}. ${tr.decision} ${s.verify.decision}` : s.outcome.lead;
-    return `${fill(tr.stepOf, { n })}, ${stepName(step, s)}. ${detail}.`;
-  };
-
-  return html`    <figure class="trace" data-trace>
-      <div class="trace__top">
-        <p class="trace__title">${tr.title}</p>
-        <p class="trace__tag">${tr.tag}</p>
-      </div>
-      <fieldset class="trace__questions">
-        <legend class="trace__legend">${tr.questionsLegend}</legend>
-        <div class="segmented">${scenarioKeys.map(
-          (key, i) => html`
-          <input class="segmented__input" type="radio" name="trace-q" id="trace-q-${key}" value="${key}"${i === 0 ? raw(' checked') : ''}>
-          <label class="segmented__label" for="trace-q-${key}">${tr.scenarios[key].label}</label>`,
-        )}
-        </div>
-      </fieldset>
-      <div class="trace__stack">${scenarioKeys.map(
-        (key) => html`
-        <p class="trace__question" data-q="${key}"><span class="visually-hidden">${tr.questionPrefix} </span>${tr.scenarios[key].question}</p>`,
-      )}
-      </div>
-      <fieldset class="trace__steps">
-        <legend class="visually-hidden">${tr.stepsLegend}</legend>
-        <div class="steps">${STEPS.map(
-          (step, i) => html`
-          <div class="step" data-step="${i + 1}">
-            <input class="step__input" type="radio" name="trace-step" id="trace-s-${i + 1}" value="${i + 1}"${i === 0 ? raw(' checked') : ''}>
-            <label class="step__label" for="trace-s-${i + 1}"><span class="step__node">${i + 1}</span>${
-              step === 'outcome'
-                ? scenarioKeys.map((key) => html`<span class="step__name" data-q="${key}">${stepName(step, tr.scenarios[key])}</span>`)
-                : html`<span class="step__name">${stepName(step)}</span>`
-            }</label>
-          </div>`,
-        )}
-        </div>
-      </fieldset>
-      <div class="trace__stack trace__panels">${scenarioKeys.map((key) =>
-        STEPS.map(
-          (step, i) => html`
-        <div class="trace__panel" data-q="${key}" data-step="${i + 1}" data-announce="${announce(step, tr.scenarios[key], i + 1)}">
-        ${panelBody(step, tr.scenarios[key])}
-        </div>`,
-        ),
-      )}
-      </div>
-      <p class="visually-hidden" role="status" data-trace-status></p>
-      <figcaption class="trace__caption">${tr.caption}</figcaption>
-    </figure>`;
-}
-
 function citoo({ t }) {
   const c = t.citoo;
   return html`<section class="lead-case" id="${t.ids.projects}">
   <div class="wrap lead-case__grid">
     <div class="lead-case__copy" data-reveal>
-      ${completed(t, 'status--light')}
+      ${statusTag(t, 'development', 'status--light')}
       <h2 class="lead-case__title">${c.title}</h2>
       <p class="lead-case__subtitle">${c.subtitle}</p>
       <p class="lead-case__role">${c.role}</p>
@@ -328,7 +225,7 @@ function projectList({ t }) {
     return html`
       <li class="project${media ? ' project--media' : ''}" data-tags="${project.tags.join(' ')}">
         <article class="project__body" aria-labelledby="${titleId}">
-          <p class="project__meta"><span class="project__org">${c.org}</span> <span class="project__context">${c.context}</span> ${completed(t)}</p>
+          <p class="project__meta"><span class="project__org">${c.org}</span> <span class="project__context">${c.context}</span> ${statusTag(t, project.status)}</p>
           <div class="project__main">
             <h3 class="project__name" id="${titleId}">${c.name}</h3>
             <p class="project__summary">${c.summary}</p>
@@ -386,13 +283,13 @@ function projectList({ t }) {
     <p class="visually-hidden" role="status" data-filter-status data-template="${p.status}" data-total="${total}"></p>
     <ul class="project-list" role="list">${projects.map(item)}
     </ul>
-    <p class="more-code"><span class="more-code__label">${p.more.label}</span> ${completed(t)} <span><a href="${extraCode.productivityTracker}">${p.more.name}</a>, ${p.more.text}</span> <a class="text-link" href="${site.github}">${p.more.profile}</a></p>
+    <p class="more-code"><a class="text-link" href="${site.github}">${p.more.profile}</a></p>
   </div>
 </section>`;
 }
 
-function completed(t, extra = '') {
-  return html`<span class="status${extra ? ` ${extra}` : ''}">${t.completed}</span>`;
+function statusTag(t, kind = 'completed', extra = '') {
+  return html`<span class="status${extra ? ` ${extra}` : ''}">${t.status[kind]}</span>`;
 }
 
 function career({ t }) {
@@ -427,6 +324,30 @@ function career({ t }) {
 </section>`;
 }
 
+function stackSection({ t }) {
+  const s = t.stack;
+  return html`<section class="stack" id="${t.ids.stack}">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 class="section-title">${s.title}</h2>
+      <p class="section-intro">${s.intro}</p>
+    </div>
+    <div class="stack__groups">${stack.map(
+      (group) => html`
+      <div class="stack__group">
+        <h3 class="stack__label">${s.groups[group.id]}</h3>
+        <ul class="stack__list" role="list">${group.items.map(
+          (item) => html`
+          <li class="stack__item"><img src="/src/assets/stack/${item.file}" width="32" height="32" alt="" loading="lazy" decoding="async"><span>${item.name}</span></li>`,
+        )}
+        </ul>
+      </div>`,
+    )}
+    </div>
+  </div>
+</section>`;
+}
+
 function contact({ t }) {
   const c = t.contact;
   return html`<section class="contact" id="${t.ids.contact}">
@@ -455,7 +376,7 @@ function footer({ t, other }) {
   <div class="wrap site-footer__inner">
     <p>${site.fullName}</p>
     <p><a href="${site.sourceRepo}">${t.footer.source}</a></p>
-    <p><a href="${locales[other].path}" hreflang="${other}" lang="${other}">${t.ui.switchLabel}</a></p>
+    <p><a href="${locales[other].path}" hreflang="${other}" lang="${other}">${locales[other].name}</a></p>
   </div>
 </footer>`;
 }
