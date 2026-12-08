@@ -65,6 +65,8 @@
   --color-hero-muted: oklch(89% 0.04 60);
   --color-hero-faint: oklch(66% 0.12 36);
   --color-card: oklch(20% 0.028 15);
+  --color-film: oklch(15% 0.015 15);
+  --color-film-seam: oklch(9% 0.01 15);
   --color-card-edge: oklch(30% 0.04 15);
   --color-card-ink: oklch(95% 0.015 80);
   --color-card-muted: oklch(80% 0.025 50);
@@ -971,15 +973,40 @@ main:focus {
   pointer-events: none;
 }
 
+/* Sustrato de película: cada celda mide --cell (= 2·R·tan(δ/2), calculado en main.js), así las celdas vecinas
+   se tocan y forman un solo rollo. Las perforaciones van en las bandas de arriba y abajo del sustrato. */
 .reel.is-film .reel__card {
+  --band: 1.125rem;
+  position: absolute;
+  inset-block-start: calc(50% - var(--card-h) / 2 - var(--band));
+  inset-inline-start: calc(50% - var(--cell, var(--card-w)) / 2);
+  inline-size: var(--cell, var(--card-w));
+  block-size: calc(var(--card-h) + 2 * var(--band));
+  border-inline-end: 1px solid var(--color-film-seam);
+  background:
+    radial-gradient(circle at center, var(--color-hero) 0 0.2rem, transparent 0.21rem) 0.25rem calc(var(--band) / 2 - 0.3rem) / 0.875rem 0.6rem repeat-x,
+    radial-gradient(circle at center, var(--color-hero) 0 0.2rem, transparent 0.21rem) 0.25rem calc(100% - var(--band) / 2 + 0.3rem) / 0.875rem 0.6rem repeat-x,
+    var(--color-film);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition: opacity 240ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Panel del fotograma: centrado dentro de su celda, con margen lateral (~7 %) para crecer al hover. */
+.reel.is-film .reel__link {
   position: absolute;
-  inset-block-start: calc(50% - var(--card-h) / 2);
+  inset-block: var(--band);
   inset-inline-start: calc(50% - var(--card-w) / 2);
   inline-size: var(--card-w);
-  will-change: transform;
+  block-size: auto;
+  padding: var(--space-md) var(--space-sm);
+  background: var(--color-card);
+  box-shadow: none;
+}
+
+.reel.is-film .reel__link:hover {
+  scale: 1.05;
 }
 
 /* Pausa del movimiento: invisible hasta que recibe foco de teclado. */

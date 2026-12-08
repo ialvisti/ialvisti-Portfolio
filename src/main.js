@@ -55,16 +55,20 @@ function initReel(root) {
 
   function measure() {
     const vw = viewport.clientWidth;
-    const w = cards[0].offsetWidth;
-    const h = cards[0].offsetHeight;
+    const panel = cards[0].querySelector('.reel__link');
     const narrow = vw < 640;
-    // Zona visible acotada: ~920–980 px en escritorio (3–4 caras); en móvil algo más ancha que la pantalla
-    // para que las caras laterales sigan reconocibles antes de recortarse en el borde.
+    // Cada fotograma es una cara plana de un polígono de radio R (apotema) con paso angular delta.
+    // El sustrato mide exactamente 2·R·tan(delta/2), así las caras vecinas se tocan por el borde como un rollo.
+    // El panel de contenido vive dentro de su celda con margen para el hover: los paneles nunca se tocan.
+    const cell = Math.round(panel.offsetWidth * 1.14);
+    const h = cards[0].offsetHeight;
     const zone = narrow ? vw * 1.7 : Math.min(vw - 64, 980);
-    radius = Math.max(w * 0.9, (zone - w) / 2);
-    pitch = w * 1.45;
-    // La vuelta entera debe cubrir al menos ±110° para que el salto modular quede detrás.
-    loop = Math.max(pitch * count, radius * 2 * 1.92);
+    // delta >= 0,56 rad: con 7 caras la vuelta llega a ±112°, así el salto modular queda detrás y oculto.
+    radius = Math.min(Math.max(cell, (zone - cell) / 2), cell / (2 * Math.tan(0.28)));
+    const delta = 2 * Math.atan(cell / (2 * radius));
+    pitch = radius * delta;
+    loop = pitch * count;
+    root.style.setProperty('--cell', `${cell}px`);
     speed = narrow ? 24 : 34; // px por segundo sobre la cinta
     const tilt = narrow ? 10 : 13;
     viewport.style.perspective = `${Math.round(Math.max(900, radius * 3.2))}px`;
