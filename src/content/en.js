@@ -56,7 +56,7 @@ export default {
     roledescription: 'carousel',
     pause: 'Pause the filmstrip motion',
     cards: {
-      citoo: { org: 'Citoo', name: 'Scheduling and bookings', metric: '5 areas', note: 'booking, schedule, catalog, team and inventory' },
+      citoo: { org: 'Citoo', name: 'Scheduling', metric: '5 areas', note: 'Bookings and ops' },
       compass: { org: 'Distrivalto', name: 'Compass', metric: 'RAG', note: 'cited answers with permissions' },
       forusguide: { org: 'ForUsAll', name: 'ForUsGuide', metric: '~1.2 min', note: 'first response on tickets' },
       forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'that automate portal operations' },

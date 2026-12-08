@@ -24,11 +24,11 @@ function initMenu() {
   matchMedia('(min-width: 48rem)').addEventListener('change', close);
 }
 
-// Cinta de película del hero: un tramo de cinta curvado delante del nombre. Los fotogramas avanzan sin pausa
-// sobre un cilindro de radio R visto en perspectiva; el cilindro se inclina ~13° en diagonal ascendente, así
-// las caras laterales giran en profundidad y la cinta vuelve por detrás. Cada fotograma ocupa una posición s
-// con paso fijo (pitch) mayor que su ancho más el margen del hover, de modo que ninguna cara visible se
-// solapa con otra. La fase es modular y el salto de vuelta ocurre detrás, con las caras ocultas.
+// Cinta de película del hero: un anillo cerrado de 7 fotogramas (heptágono) visto en perspectiva, inclinado
+// en diagonal ascendente. Cada cara tiene un frente (el enlace) y un reverso decorativo; al girar, los
+// reversos de la vuelta trasera se ven detrás de las caras delanteras, sin ocultar caras ni saltos de fase.
+// Las caras son tangentes al círculo de radio R (apotema) con ancho exacto 2·R·tan(π/7), así se tocan por
+// el borde y ninguna cara delantera se solapa con otra.
 // Con movimiento reducido o sin JS queda la fila desplazable de CSS.
 function initReel(root) {
   if (!root || reducedMotion.matches) return;
@@ -42,6 +42,7 @@ function initReel(root) {
   toggle.hidden = false;
 
   const count = cards.length;
+  const delta = (2 * Math.PI) / count;
   let pitch = 0;
   let loop = 0;
   let radius = 0;
@@ -55,25 +56,22 @@ function initReel(root) {
 
   function measure() {
     const vw = viewport.clientWidth;
-    const panel = cards[0].querySelector('.reel__link');
     const narrow = vw < 640;
-    // Cada fotograma es una cara plana de un polígono de radio R (apotema) con paso angular delta.
-    // El sustrato mide exactamente 2·R·tan(delta/2), así las caras vecinas se tocan por el borde como un rollo.
-    // El panel de contenido vive dentro de su celda con margen para el hover: los paneles nunca se tocan.
-    const cell = Math.round(panel.offsetWidth * 1.14);
-    const h = cards[0].offsetHeight;
-    const zone = narrow ? vw * 1.7 : Math.min(vw - 64, 980);
-    // delta >= 0,56 rad: con 7 caras la vuelta llega a ±112°, así el salto modular queda detrás y oculto.
-    radius = Math.min(Math.max(cell, (zone - cell) / 2), cell / (2 * Math.tan(0.28)));
-    const delta = 2 * Math.atan(cell / (2 * radius));
+    // Ancho proyectado del anillo ≈ 2R + cara: ~600 px en escritorio; en móvil cabe en la pantalla.
+    const span = narrow ? vw - 20 : Math.min(vw - 64, 600);
+    const k = 2 * Math.tan(delta / 2);
+    radius = span / (2 + k);
+    const cell = radius * k;
+    const cellH = cell * (narrow ? 1.6 : 1.05);
     pitch = radius * delta;
-    loop = pitch * count;
-    root.style.setProperty('--cell', `${cell}px`);
-    speed = narrow ? 24 : 34; // px por segundo sobre la cinta
-    const tilt = narrow ? 10 : 13;
-    viewport.style.perspective = `${Math.round(Math.max(900, radius * 3.2))}px`;
-    ring.style.transform = `rotateZ(${-tilt}deg) rotateX(-10deg)`;
-    viewport.style.blockSize = `${Math.round(h * 1.05 + Math.min(zone, vw) * Math.sin((tilt * Math.PI) / 180) + 24)}px`;
+    loop = pitch * count; // = 2πR: trayectoria cerrada
+    root.style.setProperty('--cell', `${cell.toFixed(1)}px`);
+    root.style.setProperty('--cell-h', `${cellH.toFixed(1)}px`);
+    speed = narrow ? 22 : 30; // px por segundo sobre la cinta
+    const tilt = narrow ? 18 : 22;
+    viewport.style.perspective = `${Math.round(radius * 5)}px`;
+    ring.style.transform = `rotateZ(${-tilt}deg) rotateX(-24deg)`;
+    viewport.style.blockSize = `${Math.round(cellH + span * Math.sin((tilt * Math.PI) / 180) * 0.8)}px`;
     render();
   }
 
@@ -84,8 +82,8 @@ function initReel(root) {
       const facing = Math.cos(phi);
       const x = radius * Math.sin(phi);
       const z = radius * (facing - 1);
-      card.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${phi.toFixed(4)}rad)`;
-      card.classList.toggle('is-hidden', facing < 0.3);
+      card.style.transform = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${phi.toFixed(4)}rad)`;
+      card.classList.toggle('is-back', facing < 0.05);
     });
   }
 
