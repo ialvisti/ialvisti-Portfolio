@@ -25,13 +25,16 @@ npm run preview # sirve dist/ en local
 - `src/render/page.js`: plantilla única que genera cada página.
 - `vite.config.js`: plugin que sustituye el marcador de `index.html` (inglés) y `es/index.html` (español) por la página generada, y emite `sitemap.xml` y `robots.txt`.
 - `src/styles/main.css`: tokens y estilos.
-- `src/main.js`: mejoras progresivas (cinta 3D del hero, menú, anuncios accesibles, copiar correo, revelados).
+- `src/main.js`: mejoras progresivas (cinta 3D de proyectos, menú, anuncios accesibles, copiar correo, revelados).
+- `src/assets/hero/ivan-alvis.webp`: retrato propio aportado por el dueño del sitio, sin retoque, en WebP (calidad 94).
+  Solo se quitó una franja de 10 px del borde izquierdo con un punto de interfaz de la captura original.
+  `.hero__photo-frame` le da la forma asimétrica con `clip-path` y lo encuadra con `object-fit`/`object-position`.
 - `src/assets/`: fuentes autoalojadas (licencias OFL incluidas).
 - `src/assets/stack/`: logos SVG de la sección de stack, de Devicon (MIT) y Simple Icons (CC0).
   Procedencia exacta en `src/assets/stack/SOURCES.md` y licencias junto a los archivos.
   Las marcas pertenecen a sus dueños y solo identifican tecnologías usadas.
 
-Sin JavaScript la página conserva todo el contenido: la cinta del hero es una fila desplazable,
+Sin JavaScript la página conserva todo el contenido: la cinta de proyectos es una fila desplazable,
 el menú usa popover nativo y el filtro de proyectos funciona con radios y `:has()`.
 Con `prefers-reduced-motion` la cinta queda como una fila desplazable. Al navegar con teclado, el control para pausar aparece al recibir el foco.
 

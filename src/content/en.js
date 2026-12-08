@@ -34,7 +34,6 @@ export default {
     home: 'Iván Alvis, home',
     navLabel: 'Main',
     menu: 'Menu',
-    brand: 'Portfolio',
     stack: 'Stack',
     langLabel: 'Language',
     langShort: 'Language:',
@@ -46,9 +45,18 @@ export default {
   },
 
   hero: {
-    role: 'AI engineering and technical leadership',
-    place: 'in Medellín, Colombia',
+    eyebrow: 'Medellín, Colombia',
+    title: 'AI engineer and technical lead',
     lede: 'I design the architecture and lead delivery of AI systems in production. I define how they are evaluated, operated and improved.',
+    photoAlt: 'Portrait of Iván Alvis',
+    facts: [
+      { figure: '~1.2 min', text: 'first response on advisory tickets with ForUsGuide' },
+      { figure: '15+', text: 'people I trained in AI and automation' },
+      { figure: '480+', text: 'plans processed for SAR notices' },
+    ],
+    skillsLabel: 'Skills',
+    skills: ['AI agents', 'RAG', 'Automation', 'LangGraph', 'Google Cloud'],
+    cta: 'View projects',
   },
 
   reel: {

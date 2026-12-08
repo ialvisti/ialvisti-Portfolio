@@ -24,7 +24,7 @@ function initMenu() {
   matchMedia('(min-width: 48rem)').addEventListener('change', close);
 }
 
-// Cinta de película del hero: un anillo cerrado de 7 fotogramas (heptágono) visto en perspectiva, inclinado
+// Cinta de película de la sección Proyectos: un anillo cerrado de 7 fotogramas (heptágono) visto en perspectiva, inclinado
 // en diagonal ascendente. Cada cara tiene un frente (el enlace) y un reverso decorativo; al girar, los
 // reversos de la vuelta trasera se ven detrás de las caras delanteras, sin ocultar caras ni saltos de fase.
 // Las caras son tangentes al círculo de radio R (apotema) con ancho exacto 2·R·tan(π/7), así se tocan por
@@ -80,9 +80,15 @@ function initReel(root) {
       const s = ((((i * pitch + offset) % loop) + loop) % loop) - loop / 2;
       const phi = s / radius;
       const facing = Math.cos(phi);
+      // Trayectoria levemente elíptica (profundidad 0,88·R) y cara orientada a la tangente: abre la vuelta
+      // como en perspectiva real sin inflar el volumen.
+      const depth = radius * 0.88;
       const x = radius * Math.sin(phi);
-      const z = radius * (facing - 1);
-      card.style.transform = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${phi.toFixed(4)}rad)`;
+      const z = depth * (facing - 1);
+      const turn = Math.atan2(depth * Math.sin(phi), radius * facing);
+      card.style.transform = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${turn.toFixed(4)}rad)`;
+      // Luz direccional muy sutil desde la izquierda: las caras que la miran aclaran un poco.
+      card.style.setProperty('--lit', Math.max(0, Math.cos(phi + 0.6)).toFixed(3));
       card.classList.toggle('is-back', facing < 0.05);
     });
   }

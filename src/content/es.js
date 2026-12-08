@@ -34,7 +34,6 @@ export default {
     home: 'Iván Alvis, inicio',
     navLabel: 'Principal',
     menu: 'Menú',
-    brand: 'Portafolio',
     stack: 'Stack',
     langLabel: 'Idioma',
     langShort: 'Idioma:',
@@ -46,9 +45,18 @@ export default {
   },
 
   hero: {
-    role: 'Ingeniería de IA y liderazgo técnico',
-    place: 'en Medellín, Colombia',
+    eyebrow: 'Medellín, Colombia',
+    title: 'Ingeniero de IA y líder técnico',
     lede: 'Diseño la arquitectura y dirijo la entrega de sistemas de IA en producción. Defino cómo se evalúan, se operan y mejoran.',
+    photoAlt: 'Retrato de Iván Alvis',
+    facts: [
+      { figure: '~1,2 min', text: 'de primera respuesta en tickets de asesoría con ForUsGuide' },
+      { figure: '15+', text: 'personas que capacité en IA y automatización' },
+      { figure: '480+', text: 'planes procesados para avisos SAR' },
+    ],
+    skillsLabel: 'Habilidades',
+    skills: ['Agentes de IA', 'RAG', 'Automatización', 'LangGraph', 'Google Cloud'],
+    cta: 'Ver proyectos',
   },
 
   reel: {

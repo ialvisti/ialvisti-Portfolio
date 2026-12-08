@@ -14,6 +14,17 @@ const icon = {
   menu: raw(
     '<svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   ),
+  // Flecha dentro de un círculo, como en los botones píldora de la referencia.
+  go: raw(
+    '<svg class="icon icon--go" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25"/><path d="M7.5 10h5M10.5 7.75 12.75 10l-2.25 2.25"/></svg>',
+  ),
+  check: raw(
+    '<svg class="icon" viewBox="0 0 20 20" width="12" height="12" aria-hidden="true" focusable="false"><path d="m5.5 10.25 3 3 6-6.5"/></svg>',
+  ),
+  // Mismo monograma que public/favicon.svg.
+  mark: raw(
+    '<svg class="wordmark__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8"/><path d="M7 8h4v16H7zM19.2 8h3.6l5.2 16h-4l-1-3.4h-4.2l-1 3.4h-4zm.6 9.4h2.4L21 13.2z"/></svg>',
+  ),
 };
 
 export function renderPage(lang) {
@@ -74,9 +85,9 @@ function head({ t, loc, other }) {
 <meta property="profile:last_name" content="Alvis Tijaro">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#faf6ee">
+<meta name="theme-color" content="#fcf9f7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/src/assets/fonts/darker-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/src/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/styles/main.css">
 <script type="module" src="/src/main.js"></script>
@@ -87,7 +98,7 @@ function header({ t, loc }) {
   return html`<a class="skip-link" href="#${t.ids.main}">${t.ui.skip}</a>
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="wordmark" href="${loc.path}">${t.ui.brand}</a>
+    <a class="wordmark" href="${loc.path}" aria-label="${t.ui.home}">${icon.mark}<span>${site.name}</span></a>
     <div class="site-header__tools">
       ${languageSelector({ t, loc })}
       <nav class="site-nav" aria-label="${t.ui.navLabel}">
@@ -96,7 +107,7 @@ function header({ t, loc }) {
           <li><a class="site-menu__link" href="#${t.ids.career}">${t.ui.career}</a></li>
           <li><a class="site-menu__link" href="#${t.ids.projects}">${t.ui.projects}</a></li>
           <li><a class="site-menu__link" href="#${t.ids.stack}">${t.ui.stack}</a></li>
-          <li><a class="site-menu__link site-menu__action" href="#${t.ids.contact}">${t.ui.contact}</a></li>
+          <li class="site-menu__end"><a class="site-menu__link site-menu__action" href="#${t.ids.contact}">${t.ui.contact}${icon.go}</a></li>
         </ul>
       </nav>
     </div>
@@ -116,11 +127,49 @@ function languageSelector({ t, loc }) {
       </details>`;
 }
 
-function hero(ctx) {
-  const { t } = ctx;
-  const r = t.reel;
+// Hero: título centrado y una composición con el retrato recortado de forma asimétrica,
+// tres datos reales superpuestos y habilidades en el hueco inferior derecho.
+// La forma del recorte y el encuadre de la foto viven en CSS (.hero__photo-frame).
+function hero({ t }) {
+  const h = t.hero;
+  const [lead, ...facts] = h.facts;
+  const fact = (item, modifier, extra = '') => html`
+      <li class="fact fact--${modifier}">
+        <strong class="fact__figure">${item.figure}${extra}</strong>
+        <span class="fact__text">${item.text}</span>
+      </li>`;
 
-  // Fotogramas tipográficos de una tira de película: cada uno enlaza a su caso.
+  return html`<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__head">
+    <p class="hero__eyebrow">${h.eyebrow}</p>
+    <h1 class="hero__title" id="hero-title"><span class="visually-hidden">${site.name}, </span>${h.title}</h1>
+    <p class="hero__lede">${h.lede}</p>
+  </div>
+  <div class="wrap hero__stage">
+    <div class="hero__media">
+      <div class="hero__photo-frame">
+        <img class="hero__photo" src="/src/assets/hero/ivan-alvis.webp" width="805" height="751" alt="${h.photoAlt}" fetchpriority="high" decoding="async">
+      </div>
+      <ul class="hero__facts" role="list">${fact(lead, 'dark')}${fact(facts[0], 'left')}${fact(
+        facts[1],
+        'right',
+        html` <span class="fact__badge">${icon.check}</span>`,
+      )}
+      </ul>
+      <ul class="hero__skills" role="list" aria-label="${h.skillsLabel}">${h.skills.map(
+        (skill) => html`
+        <li class="chip">${skill}</li>`,
+      )}
+      </ul>
+    </div>
+    <p class="hero__action"><a class="button button--pill" href="#${t.ids.projects}">${h.cta}${icon.go}</a></p>
+  </div>
+</section>`;
+}
+
+// Cinta de proyectos destacados: fotogramas tipográficos de una tira de película, cada uno enlaza a su caso.
+function projectReel({ t }) {
+  const r = t.reel;
   const frame = (entry) => {
     const c = r.cards[entry.id];
     return html`
@@ -134,25 +183,17 @@ function hero(ctx) {
         </li>`;
   };
 
-  return html`<section class="hero">
-  <div class="hero__stage">
-    <h1 class="hero__wordmark">${site.name}</h1>
-    <div class="reel" data-reel role="group" aria-roledescription="${r.roledescription}" aria-label="${r.label}">
-      <button class="reel__toggle" type="button" data-reel-toggle aria-pressed="false" hidden>${r.pause}</button>
-      <div class="reel__viewport" data-reel-viewport>
-        <ul class="reel__ring" role="list">${reel.map(frame)}
-        </ul>
-      </div>
+  return html`<div class="reel" data-reel role="group" aria-roledescription="${r.roledescription}" aria-label="${r.label}">
+    <button class="reel__toggle" type="button" data-reel-toggle aria-pressed="false" hidden>${r.pause}</button>
+    <div class="reel__viewport" data-reel-viewport>
+      <ul class="reel__ring" role="list">${reel.map(frame)}
+      </ul>
     </div>
-  </div>
-  <div class="wrap hero__strip">
-    <p class="hero__role">${t.hero.role} <span class="hero__place">${t.hero.place}</span></p>
-    <p class="hero__lede">${t.hero.lede}</p>
-  </div>
-</section>`;
+  </div>`;
 }
 
-function projectList({ t }) {
+function projectList(ctx) {
+  const { t } = ctx;
   const p = t.projects;
   const total = projects.length;
 
@@ -198,6 +239,9 @@ function projectList({ t }) {
       <h2 class="section-title">${p.title}</h2>
       <p class="section-intro">${p.intro}</p>
     </div>
+  </div>
+  ${projectReel(ctx)}
+  <div class="wrap">
     <fieldset class="filter">
       <legend class="filter__legend">${p.filterLegend}</legend>
       <div class="segmented segmented--filter">

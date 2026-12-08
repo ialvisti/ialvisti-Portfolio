@@ -1,5 +1,5 @@
-/* Portafolio de Iván Alvis. Editorial técnico: marfil cálido, tinta borgoña y bermellón oscuro.
-   Todos los colores y familias pasan por los tokens de :root. */
+/* Portafolio de Iván Alvis. Superficies de piedra cálida, tinta carbón berenjena y acento iris,
+   tomados del retrato. Todos los colores y familias pasan por los tokens de :root. */
 
 /* ---------- Fuentes autoalojadas (subconjunto latino, licencia OFL en assets/fonts) ---------- */
 
@@ -40,45 +40,38 @@
 :root {
   color-scheme: light;
 
-  --color-paper: oklch(97.4% 0.011 84);
-  --color-paper-2: oklch(94.8% 0.016 78);
-  --color-ink: oklch(22% 0.03 15);
-  --color-ink-2: oklch(34% 0.11 16);
-  --color-muted: oklch(47% 0.035 25);
-  --color-edge: oklch(58% 0.03 30);
-  --color-rule: oklch(86% 0.018 50);
-  --color-grid: oklch(92.5% 0.014 60);
-  --color-accent: oklch(52% 0.185 34);
-  --color-accent-strong: oklch(45% 0.165 32);
-  --color-accent-ink: oklch(98.5% 0.008 84);
-  --color-focus: oklch(50% 0.2 33);
-  --color-band: oklch(27% 0.07 15);
-  --color-band-2: oklch(33% 0.075 15);
-  --color-band-ink: oklch(95% 0.015 80);
-  --color-band-muted: oklch(82% 0.03 40);
-  --color-band-rule: oklch(42% 0.06 15);
-  --color-band-accent: oklch(74% 0.14 42);
-  --color-button-light-hover: oklch(89% 0.025 75);
-  --color-shadow: oklch(20% 0.03 15 / 0.12);
-  --color-hero: oklch(46% 0.165 32);
-  --color-hero-ink: oklch(96.5% 0.018 82);
-  --color-hero-muted: oklch(89% 0.04 60);
-  --color-hero-faint: oklch(66% 0.12 36);
-  --color-card: oklch(20% 0.028 15);
-  --color-film: oklch(17% 0.012 250);
-  --color-film-hover: oklch(21% 0.014 250);
-  --color-film-back: oklch(30% 0.11 25 / 0.55);
-  --color-film-rail: oklch(12% 0.01 250 / 0.7);
-  --color-film-edge: oklch(14% 0.03 20 / 0.8);
-  --color-film-seam: oklch(30% 0.012 250);
-  --color-film-accent: oklch(86% 0.07 75);
-  --color-card-edge: oklch(30% 0.04 15);
-  --color-card-ink: oklch(95% 0.015 80);
-  --color-card-muted: oklch(80% 0.025 50);
-  --color-band-1: oklch(92% 0.03 85);
-  --color-band-2: oklch(81% 0.08 72);
-  --color-band-3: oklch(78% 0.045 190);
-  --color-band-4: oklch(84% 0.05 18);
+  /* Paleta tomada del retrato: piedra cálida de la pared, carbón berenjena de la ropa y el pelo,
+     iris de la ventana iluminada. Contraste AA comprobado para texto y botones. */
+  --color-paper: oklch(98.5% 0.004 60);
+  --color-paper-2: oklch(95.4% 0.009 50);
+  --color-ink: oklch(20% 0.022 330);
+  --color-ink-2: oklch(26% 0.07 305);
+  --color-muted: oklch(47% 0.02 330);
+  --color-edge: oklch(84% 0.012 330);
+  --color-rule: oklch(91.5% 0.009 50);
+  --color-accent: oklch(48% 0.165 292);
+  --color-accent-strong: oklch(41% 0.15 292);
+  --color-accent-ink: oklch(100% 0 0);
+  --color-accent-glow: oklch(48% 0.165 292 / 0.4);
+  --color-focus: oklch(48% 0.165 292);
+  --color-band: oklch(26% 0.07 305);
+  --color-band-ink: oklch(98.5% 0.004 60);
+  --color-button-light-hover: oklch(93% 0.02 300);
+  --color-shadow: oklch(22% 0.03 320 / 0.09);
+  --color-shadow-soft: oklch(22% 0.03 320 / 0.06);
+  --color-shadow-lift: oklch(22% 0.03 320 / 0.16);
+  --color-shadow-chip: oklch(22% 0.03 320 / 0.1);
+  --color-card: oklch(19% 0.018 330);
+  --color-card-edge: oklch(30% 0.02 330);
+  --color-card-ink: oklch(98.5% 0.004 60);
+  --color-card-muted: oklch(84% 0.012 330);
+  --color-film: oklch(18% 0.018 325);
+  --color-film-hover: oklch(22% 0.02 325);
+  --color-film-light: oklch(35% 0.03 325);
+  --color-film-back: oklch(45% 0.12 295 / 0.24);
+  --color-film-rail: oklch(12% 0.012 325 / 0.7);
+  --color-film-edge: oklch(32% 0.1 295 / 0.7);
+  --color-film-accent: oklch(80% 0.1 292);
 
   --font-display: 'Darker Grotesque', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -92,7 +85,7 @@
   --text-title: clamp(2.125rem, 1.6rem + 1.6vw, 3rem);
   --text-figure: clamp(2.5rem, 2rem + 1.4vw, 3.25rem);
   --text-section: clamp(3.25rem, 1.9rem + 4.2vw, 6rem);
-  --text-display: clamp(5rem, 2.6rem + 9vw, 11.5rem);
+  --text-hero: clamp(2.25rem, 1.35rem + 3.4vw, 4.125rem);
   --text-email: clamp(1.5rem, 0.6rem + 5vw, 5.75rem);
 
   --space-3xs: 0.125rem;
@@ -108,10 +101,10 @@
   --space-section: clamp(4.5rem, 2.25rem + 6vw, 8.5rem);
   --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
   --container: 77.5rem;
-  --header-h: 4rem;
+  --header-h: 4.5rem;
 
-  --radius-control: 0.25rem;
-  --radius-card: 0.5rem;
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
   --radius-pill: 999px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -310,6 +303,25 @@ main:focus {
   color: var(--color-ink);
 }
 
+/* Píldora del acento con flecha en círculo: llamada principal del hero y contacto de la cabecera. */
+.button--pill {
+  gap: var(--space-xs);
+  min-block-size: 3rem;
+  padding-inline: var(--space-lg) var(--space-md);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  box-shadow: 0 0.5rem 1.25rem -0.5rem var(--color-accent-glow);
+}
+
+.icon--go {
+  stroke-width: 1.5;
+  transition: translate var(--dur-short) var(--ease-out);
+}
+
+:is(.button--pill, .site-menu__action):hover .icon--go {
+  translate: 0.125rem 0;
+}
+
 .button--light {
   border-color: var(--color-band-ink);
   background: var(--color-band-ink);
@@ -391,9 +403,9 @@ main:focus {
 }
 
 .segmented__input:checked + .segmented__label {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
 }
 
 .segmented__input:focus-visible + .segmented__label {
@@ -406,7 +418,6 @@ main:focus {
 .site-header {
   position: relative;
   z-index: var(--z-sticky-nav);
-  border-block-start: 2px solid var(--color-accent);
   border-block-end: 1px solid var(--color-rule);
   background: var(--color-paper);
 }
@@ -426,22 +437,41 @@ main:focus {
   min-block-size: var(--header-h);
 }
 
+/* Marca: monograma en el color de acento (el mismo del favicon) y el nombre. */
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
   min-block-size: 2.75rem;
   color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 1.625rem;
-  font-weight: 800;
+  font-size: 1.0625rem;
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
 }
 
+.wordmark__mark {
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.wordmark__mark rect {
+  fill: var(--color-accent);
+}
+
+.wordmark__mark path {
+  fill: var(--color-accent-ink);
+}
+
 .wordmark:hover {
-  color: var(--color-ink-2);
+  color: var(--color-ink);
+}
+
+.wordmark:hover .wordmark__mark rect {
+  fill: var(--color-accent-strong);
 }
 
 .site-header__tools {
@@ -460,9 +490,9 @@ main:focus {
   align-items: center;
   gap: var(--space-2xs);
   min-block-size: 2.75rem;
-  padding-inline: var(--space-sm);
+  padding-inline: var(--space-md) var(--space-sm);
   border: 1px solid var(--color-edge);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   color: var(--color-ink);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -499,10 +529,10 @@ main:focus {
   display: grid;
   min-inline-size: 10rem;
   padding: var(--space-2xs);
-  border: 1px solid var(--color-ink);
+  border: 1px solid var(--color-rule);
   border-radius: var(--radius-card);
   background: var(--color-paper);
-  box-shadow: 0 1px 2px var(--color-shadow);
+  box-shadow: 0 0.75rem 2rem -0.5rem var(--color-shadow);
   list-style: none;
 }
 
@@ -530,16 +560,13 @@ main:focus {
 
 /* Cabecera compacta en móviles estrechos: marca, idioma y menú caben a 320 px. */
 @media (max-width: 26rem) {
-  .hero__role {
-    font-size: var(--text-base);
-  }
-
   .site-header__inner {
     gap: var(--space-xs);
   }
 
   .wordmark {
-    font-size: 1.375rem;
+    gap: var(--space-xs);
+    font-size: 1rem;
   }
 
   .site-header__tools {
@@ -627,7 +654,7 @@ main:focus {
   min-block-size: 2.75rem;
   padding-inline: var(--space-sm) var(--space-md);
   border: 1px solid var(--color-edge);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--color-paper);
   color: var(--color-ink);
   font-size: var(--text-sm);
@@ -664,6 +691,20 @@ main:focus {
   color: var(--color-ink);
 }
 
+.site-menu__action {
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.site-menu__action:hover {
+  background: var(--color-accent-strong);
+  color: var(--color-accent-ink);
+}
+
 /* Menú estrecho: popover nativo, sin JavaScript. */
 @supports selector(:popover-open) {
   .site-menu[popover] {
@@ -674,11 +715,11 @@ main:focus {
     inline-size: min(18rem, 100% - 2 * var(--gutter));
     margin: 0;
     padding: var(--space-xs);
-    border: 1px solid var(--color-ink);
+    border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
     background: var(--color-paper);
     color: var(--color-ink);
-    box-shadow: 0 1px 2px var(--color-shadow);
+    box-shadow: 0 1rem 2.5rem -0.75rem var(--color-shadow);
   }
 
   .site-menu[popover]:popover-open {
@@ -704,18 +745,32 @@ main:focus {
   }
 }
 
+/* Escritorio: marca a la izquierda, enlaces centrados, contacto en píldora y, al final, el idioma. */
 @media (min-width: 48rem) {
   .menu-button {
     display: none;
   }
 
+  .site-header__tools {
+    flex: 1;
+    gap: var(--space-sm);
+  }
+
+  .site-header__tools .lang {
+    order: 2;
+  }
+
+  .site-nav {
+    flex: 1;
+  }
+
   .site-menu,
   .site-menu[popover] {
     position: static;
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto) minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-2xs);
+    gap: var(--space-xs);
     inline-size: auto;
     padding: 0;
     border: 0;
@@ -724,136 +779,427 @@ main:focus {
     overflow: visible;
   }
 
+  .site-menu > li:first-child {
+    grid-column: 2;
+  }
+
+  .site-menu__end {
+    justify-self: end;
+  }
+
   .site-menu__link {
+    gap: var(--space-xs);
     min-block-size: 2.75rem;
-    padding-inline: var(--space-sm);
+    padding-inline: var(--space-md);
+    border-radius: var(--radius-pill);
+    color: var(--color-muted);
     font-size: var(--text-sm);
   }
 
   .site-menu__link:hover {
     background: none;
-    color: var(--color-accent);
+    color: var(--color-ink);
   }
 
   .site-menu__action {
-    margin-inline-start: var(--space-xs);
-    padding-inline: var(--space-md);
-    border: 1px solid var(--color-ink);
+    margin-block-start: 0;
+    padding-inline: var(--space-lg) var(--space-md);
+    color: var(--color-accent-ink);
+    box-shadow: 0 0.5rem 1.25rem -0.5rem var(--color-accent-glow);
   }
 
   .site-menu__action:hover {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-accent-strong);
+    color: var(--color-accent-ink);
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .site-menu__link {
+    padding-inline: var(--space-sm);
+  }
+
+  .lang__word {
+    display: none;
   }
 }
 
 /* ---------- Hero ---------- */
 
+/* Título centrado sobre blanco y, debajo, la composición del retrato. */
 .hero {
-  /* «IVÁN ALVIS» mide unas 4,8 veces su cuerpo: el tamaño se deriva del ancho disponible. */
-  --wordmark: min(17rem, (100vw - 1.75rem) / 4.95);
-  overflow: clip;
-  background: var(--color-hero);
-  color: var(--color-hero-ink);
+  padding-block: clamp(2rem, 1.25rem + 2vw, 3rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+  background: var(--color-paper);
 }
 
-.hero :focus-visible {
-  outline-color: var(--color-hero-ink);
-}
-
-.hero ::selection {
-  background: var(--color-hero-ink);
-  color: var(--color-hero);
-}
-
-.hero__stage {
-  position: relative;
+.hero__head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  padding-block-start: clamp(1.25rem, 0.5rem + 2.4vw, 2.75rem);
-}
-
-/* El nombre queda detrás de la cinta, pero la cinta solo cubre su parte baja. */
-.hero__wordmark {
-  position: relative;
-  z-index: 0;
-  max-inline-size: 100%;
-  padding-inline: var(--space-xs);
-  color: var(--color-hero-ink);
-  font-size: var(--wordmark);
-  font-weight: 900;
-  line-height: 0.84;
-  letter-spacing: -0.012em;
   text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-wrap: nowrap;
-  transform: scaleY(1.3);
-  transform-origin: 50% 0;
-  margin-block-end: calc(var(--wordmark) * 0.25);
 }
 
-.hero__strip {
-  display: grid;
-  gap: var(--space-lg) var(--space-xl);
-  padding-block: var(--space-lg) clamp(2rem, 1rem + 2.5vw, 3rem);
-}
-
-.hero__role {
-  font-size: var(--text-lg);
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.875rem;
+  padding-inline: var(--space-sm);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.2;
 }
 
-.hero__place {
-  display: block;
-  color: var(--color-hero-muted);
-  font-weight: 400;
+.hero__title {
+  margin-block-start: var(--space-md);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .hero__lede {
-  max-inline-size: 44ch;
-  color: var(--color-hero-ink);
-  line-height: 1.5;
+  max-inline-size: 40rem;
+  margin-block-start: var(--space-md);
+  color: var(--color-muted);
+  line-height: 1.55;
 }
 
-/* En escritorio el hero ocupa la primera pantalla completa, con la franja al pie. */
-@media (min-width: 64rem) and (min-height: 40rem) {
+.hero__stage {
+  margin-block-start: clamp(2rem, 1.25rem + 2vw, 2.75rem);
+}
+
+/* Composición: retrato con dos recortes (muesca superior izquierda para la tarjeta oscura y hueco
+   inferior derecho), tarjetas superpuestas y habilidades. Los recortes se colocan fuera de la cara.
+   Móvil: marco 13:10 alineado abajo; el hueco empieza bajo el cuello, al 70 % del alto. */
+.hero__media {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  align-items: start;
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.hero__photo-frame {
+  --r: 6.25cqi;
+  --r-in: 6.5cqi;
+  grid-area: 1 / 1 / 2 / 3;
+  aspect-ratio: 13 / 10;
+  overflow: hidden;
+  background: var(--color-paper-2);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 38% 70%, 38% 100%, 0 100%);
+  clip-path: shape(
+    from 0 var(--r),
+    arc to var(--r) 0 of var(--r) cw,
+    hline to calc(100% - var(--r)),
+    arc to 100% var(--r) of var(--r) cw,
+    vline to calc(70% - var(--r)),
+    arc to calc(100% - var(--r)) 70% of var(--r) cw,
+    hline to calc(38% + var(--r-in)),
+    arc to 38% calc(70% + var(--r-in)) of var(--r-in) ccw,
+    vline to calc(100% - var(--r)),
+    arc to calc(38% - var(--r)) 100% of var(--r) cw,
+    hline to var(--r),
+    arc to 0 calc(100% - var(--r)) of var(--r) cw,
+    close
+  );
+}
+
+/* La foto entra con object-fit; el rostro queda cerca del 48 % horizontal. */
+.hero__photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 48% 100%;
+}
+
+.hero__facts {
+  display: contents;
+  list-style: none;
+}
+
+/* Tarjetas de datos: una casi negra y dos blancas, como en la referencia. */
+.fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: clamp(0.75rem, 2.5cqi, 1.375rem) clamp(0.75rem, 2.375cqi, 1.25rem);
+  border-radius: clamp(1rem, 3.25cqi, 1.75rem);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  text-align: start;
+  box-shadow:
+    0 1.25rem 2.5rem -1.25rem var(--color-shadow-lift),
+    0 0 0 1px var(--color-shadow-soft);
+}
+
+.fact__figure {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: clamp(1.5rem, 4.25cqi, 2.375rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Solo se parten palabras largas (como «automatización») cuando no caben en la tarjeta. */
+.fact__text {
+  color: var(--color-muted);
+  font-size: clamp(0.8125rem, 1.75cqi, 1rem);
+  line-height: 1.35;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+.fact--dark {
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: clamp(0.875rem, 2.25cqi, 1.25rem) clamp(0.875rem, 2cqi, 1.125rem);
+  background: var(--color-card);
+  color: var(--color-card-ink);
+  box-shadow: none;
+}
+
+.fact--dark .fact__figure {
+  font-size: clamp(1.625rem, 4.5cqi, 2.5rem);
+}
+
+.fact--dark .fact__text {
+  color: var(--color-card-ink);
+}
+
+/* Insignia redonda junto a la cifra, como la estrella de la tarjeta de valoración. */
+.fact__badge {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-card-ink);
+}
+
+.fact__badge .icon {
+  inline-size: 0.32em;
+  block-size: 0.32em;
+  stroke-width: 3;
+}
+
+/* Móvil: la tarjeta oscura ocupa el hueco inferior derecho (el marco mide 76,92cqi de alto y el hueco
+   empieza en el 70 %); las blancas se superponen a la ventana y al hombro, lejos de la cara. */
+.fact--dark {
+  grid-area: 1 / 2 / 2 / 3;
+  min-block-size: 20cqi;
+  margin-block-start: calc(53.85cqi + 3cqi);
+  margin-inline-start: 3cqi;
+}
+
+.fact--left,
+.fact--right {
+  position: absolute;
+}
+
+.fact--left {
+  inset-block-start: 47.7cqi;
+  inset-inline-start: -2cqi;
+  inline-size: max(36cqi, 7.5rem);
+}
+
+.fact--right {
+  inset-block-start: 4cqi;
+  inset-inline-end: -2cqi;
+  inline-size: max(36cqi, 7.5rem);
+}
+
+.hero__skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5cqi, 0.75rem) clamp(0.5rem, 2cqi, 1rem);
+  grid-column: 1 / -1;
+  margin-block-start: var(--space-lg);
+  list-style: none;
+}
+
+/* Habilidades: píldoras blancas con sombra suave. No son botones. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 12.5cqi;
+  min-block-size: clamp(2.25rem, 5cqi, 2.625rem);
+  padding-inline: clamp(0.875rem, 2.25cqi, 1.25rem);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: clamp(0.8125rem, 1.7cqi, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow:
+    0 0.375rem 1.25rem -0.25rem var(--color-shadow-chip),
+    0 0 0 1px var(--color-shadow-soft);
+}
+
+.hero__action {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(1.75rem, 1rem + 2vw, 2.25rem);
+}
+
+/* Móvil: espaciado más compacto para que la llamada quepa en la primera pantalla de un teléfono común. */
+@media (max-width: 47.99rem) {
   .hero {
-    display: flex;
-    flex-direction: column;
-    min-block-size: calc(100svh - var(--header-h) - 3px);
+    padding-block-start: var(--space-lg);
   }
 
   .hero__stage {
-    flex: 1;
-    align-content: center;
+    margin-block-start: var(--space-lg);
+  }
+
+  .hero__action {
+    margin-block-start: 1.25rem;
   }
 }
 
-@media (min-width: 64rem) {
-  .hero__strip {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: end;
+/* Escritorio bajo (≤ 800 px de alto): un poco menos de aire arriba para dejar margen bajo la llamada. */
+@media (min-width: 48rem) and (max-height: 50rem) {
+  .hero {
+    padding-block-start: 2.25rem;
+  }
+
+  .hero__stage {
+    margin-block-start: 2.25rem;
+  }
+}
+
+/* Escritorio y tableta: marco 2:1 (1 unidad = 0,125cqi sobre una base de 800 × 400). La muesca superior
+   izquierda deja ver la foto bajo la tarjeta oscura y el hueco inferior derecho empieza a la derecha del
+   pelo y justo bajo la ventana. Las tarjetas blancas se superponen a los bordes, como en la referencia. */
+@media (min-width: 48rem) {
+  .hero__media {
+    display: block;
+    inline-size: min(100% * 800 / 960, 56rem, max(44rem, 200svh - 55rem));
+    max-inline-size: none;
+    aspect-ratio: 2 / 1;
+  }
+
+  .hero__photo-frame {
+    --r: 3.75cqi;
+    --r-notch: 2cqi;
+    --r-in: 5cqi;
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    clip-path: polygon(28.5% 0, 100% 0, 100% 57%, 63% 57%, 63% 100%, 0 100%, 0 34%, 28.5% 34%);
+    clip-path: shape(
+      from 28.5% var(--r),
+      arc to calc(28.5% + var(--r)) 0 of var(--r) cw,
+      hline to calc(100% - var(--r)),
+      arc to 100% var(--r) of var(--r) cw,
+      vline to calc(57% - var(--r)),
+      arc to calc(100% - var(--r)) 57% of var(--r) cw,
+      hline to calc(63% + var(--r-in)),
+      arc to 63% calc(57% + var(--r-in)) of var(--r-in) ccw,
+      vline to calc(100% - var(--r)),
+      arc to calc(63% - var(--r)) 100% of var(--r) cw,
+      hline to var(--r),
+      arc to 0 calc(100% - var(--r)) of var(--r) cw,
+      vline to calc(34% + var(--r)),
+      arc to var(--r) 34% of var(--r) cw,
+      hline to calc(28.5% - var(--r-notch)),
+      arc to 28.5% calc(34% - var(--r-notch)) of var(--r-notch) ccw,
+      close
+    );
+  }
+
+  .hero__photo {
+    object-position: 48% 49%;
+  }
+
+  /* Si el texto crece, la tarjeta crece hacia abajo. */
+  .fact {
+    position: absolute;
+    margin: 0;
+  }
+
+  .fact--dark {
+    inset-block-start: 1.375cqi;
+    inset-inline-start: 0;
+    inline-size: 26.625cqi;
+    min-block-size: 21.875cqi;
+  }
+
+  .fact--left {
+    inset-block-start: 25.75cqi;
+    inset-inline-start: -9.875cqi;
+    inline-size: 20.75cqi;
+    min-block-size: 17.75cqi;
+  }
+
+  .fact--right {
+    inset-block-start: 5.875cqi;
+    inset-inline: 89.625cqi auto;
+    inline-size: 18.75cqi;
+    min-block-size: 20cqi;
+  }
+
+  .hero__skills {
+    position: absolute;
+    inset-block-start: 31.25cqi;
+    inset-inline-start: 66.25cqi;
+    inline-size: 43.75cqi;
+    justify-content: flex-start;
+    margin: 0;
+  }
+}
+
+/* Tableta: el hueco es más pequeño, así que las píldoras se compactan para caber en él. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .hero__skills {
+    inset-block-start: 30.5cqi;
+    gap: 0.5rem;
+  }
+
+  .chip {
+    min-inline-size: 10cqi;
+    min-block-size: 2.125rem;
+    padding-inline: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .hero__action {
+    margin-block-start: 2.5rem;
   }
 }
 
 /* ---------- Cinta de proyectos ---------- */
 
 .reel {
+  /* Colores propios de la cinta: fondo de la sección y tinta para los controles. */
+  --reel-surface: var(--color-paper);
+  --reel-ink: var(--color-ink);
   --card-w: clamp(8.5rem, 6rem + 7vw, 12.5rem);
   --card-h: calc(var(--card-w) * 1.28);
   position: relative;
   z-index: 1;
   inline-size: 100%;
-  margin-block-start: calc(var(--wordmark) * -0.3);
+  margin-block-start: var(--space-xl);
 }
 
-/* En pantallas anchas la cinta cruza la parte baja del nombre. */
+/* El anillo inclinado sobresale por arriba de su caja: deja aire bajo el encabezado de la sección. */
 @media (min-width: 48rem) {
   .reel.is-film {
-    margin-block-start: calc(var(--wordmark) * -0.42);
+    margin-block-start: var(--space-2xl);
   }
 }
 
@@ -862,7 +1208,7 @@ main:focus {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-color: var(--color-hero-ink) transparent;
+  scrollbar-color: var(--color-edge) transparent;
 }
 
 .reel__ring {
@@ -892,8 +1238,8 @@ main:focus {
   border: 1px solid var(--color-card-edge);
   border-radius: 0.25rem;
   background:
-    radial-gradient(circle at center, var(--color-hero) 0 0.16rem, transparent 0.17rem) 0 0.18rem / 0.75rem var(--perf) repeat-x,
-    radial-gradient(circle at center, var(--color-hero) 0 0.16rem, transparent 0.17rem) 0 calc(100% - 0.18rem) / 0.75rem var(--perf) repeat-x,
+    radial-gradient(circle at center, var(--reel-surface) 0 0.16rem, transparent 0.17rem) 0 0.18rem / 0.75rem var(--perf) repeat-x,
+    radial-gradient(circle at center, var(--reel-surface) 0 0.16rem, transparent 0.17rem) 0 calc(100% - 0.18rem) / 0.75rem var(--perf) repeat-x,
     var(--color-card);
   color: var(--color-card-ink);
   font-size: clamp(0.75rem, 0.65rem + 0.3vw, 0.875rem);
@@ -920,7 +1266,7 @@ main:focus {
 }
 
 .reel__link:focus-visible {
-  outline: 3px solid var(--color-hero-ink);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -941,7 +1287,7 @@ main:focus {
 .reel__metric {
   position: relative;
   margin-block-start: var(--space-xs);
-  color: var(--color-band-2);
+  color: var(--color-film-accent);
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
   font-weight: 900;
@@ -998,6 +1344,7 @@ main:focus {
   position: absolute;
   inset: 0 calc(var(--cell) * 0.045);
   border-block-end: 2px solid var(--color-film-edge);
+  border-radius: 0.3125rem;
   background: var(--color-film-back);
   transform: rotateY(180deg);
   backface-visibility: hidden;
@@ -1015,8 +1362,8 @@ main:focus {
   block-size: auto;
   padding: calc(var(--cell) * 0.09) calc(var(--cell) * 0.08);
   border: 0;
-  border-radius: 0;
-  background: var(--color-film);
+  border-radius: 0.3125rem;
+  background: color-mix(in oklch, var(--color-film), var(--color-film-light) calc(var(--lit, 0) * 14%));
   box-shadow: none;
   font-size: clamp(0.75rem, calc(var(--cell) * 0.06), 0.875rem);
   backface-visibility: hidden;
@@ -1054,7 +1401,7 @@ main:focus {
 
 @media (max-width: 47.99rem) {
   .reel.is-film {
-    margin-block-start: var(--space-sm);
+    margin-block-start: var(--space-xl);
   }
 
   .reel.is-film .reel__link {
@@ -1086,10 +1433,10 @@ main:focus {
   z-index: 2;
   min-block-size: 2.75rem;
   padding-inline: var(--space-md);
-  border: 1px solid var(--color-hero-ink);
+  border: 1px solid var(--reel-ink);
   border-radius: var(--radius-pill);
-  background: var(--color-hero);
-  color: var(--color-hero-ink);
+  background: var(--reel-surface);
+  color: var(--reel-ink);
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
@@ -1107,8 +1454,8 @@ main:focus {
 }
 
 .reel__toggle[aria-pressed='true'] {
-  background: var(--color-hero-ink);
-  color: var(--color-hero);
+  background: var(--reel-ink);
+  color: var(--reel-surface);
 }
 
 /* ---------- Estado de proyecto ---------- */
@@ -1142,7 +1489,7 @@ main:focus {
 }
 
 .section-title {
-  color: var(--color-ink);
+  color: var(--color-ink-2);
   font-size: var(--text-section);
   line-height: 0.9;
   letter-spacing: -0.01em;
@@ -1553,17 +1900,40 @@ main:focus {
     scroll-behavior: smooth;
   }
 
-  /* Entrada del hero: el nombre sube desde una máscara y la cinta gira hasta su sitio. */
-  .hero__wordmark {
-    animation: mask-up 900ms var(--ease-out) backwards;
+  /* Entrada del hero: el texto sube, la foto se asienta y las tarjetas llegan en cascada. */
+  .hero__head > * {
+    animation: rise 700ms var(--ease-out) backwards;
   }
 
-  .reel__viewport {
-    animation: reel-in 1100ms var(--ease-out) 180ms backwards;
+  .hero__title {
+    animation-delay: 70ms;
   }
 
-  .hero__strip {
+  .hero__lede {
+    animation-delay: 140ms;
+  }
+
+  .hero__photo-frame {
+    animation: settle 1000ms var(--ease-out) 160ms backwards;
+  }
+
+  .fact,
+  .hero__skills,
+  .hero__action {
     animation: rise 700ms var(--ease-out) 420ms backwards;
+  }
+
+  .fact--left {
+    animation-delay: 500ms;
+  }
+
+  .fact--right {
+    animation-delay: 580ms;
+  }
+
+  .hero__skills,
+  .hero__action {
+    animation-delay: 660ms;
   }
 
   /* Revelado por scroll: main.js marca como pendiente solo lo que aún no está a la vista. */
@@ -1636,22 +2006,10 @@ main:focus {
   }
 }
 
-@keyframes mask-up {
-  from {
-    clip-path: inset(100% -5% -10% -5%);
-    translate: 0 25%;
-  }
-
-  to {
-    clip-path: inset(-20% -5% -10% -5%);
-    translate: 0 0;
-  }
-}
-
-@keyframes reel-in {
+@keyframes settle {
   from {
     opacity: 0;
-    transform: scale(0.82) rotate(-6deg);
+    scale: 0.97;
   }
 }
 
@@ -1671,5 +2029,12 @@ main:focus {
   .skip-link,
   .site-menu[popover] {
     border-color: CanvasText;
+  }
+
+  .site-menu__action,
+  .button--pill,
+  .fact,
+  .chip {
+    border: 1px solid CanvasText;
   }
 }

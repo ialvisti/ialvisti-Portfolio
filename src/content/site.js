@@ -83,7 +83,7 @@ export const projects = [
   },
 ];
 
-// Orden de los fotogramas de la cinta del hero.
+// Orden de los fotogramas de la cinta de proyectos.
 export const reel = [
   { id: 'citoo' },
   { id: 'compass' },
