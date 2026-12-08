@@ -49,25 +49,17 @@ export default {
     role: 'Ingeniería de IA y liderazgo técnico',
     place: 'en Medellín, Colombia',
     lede: 'Diseño la arquitectura y dirijo la entrega de sistemas de IA en producción. Defino cómo se evalúan, se operan y mejoran.',
-    cta: 'Ver trayectoria',
-    secondary: 'Ver proyectos',
   },
 
   reel: {
     label: 'Proyectos destacados',
     roledescription: 'carrusel',
-    prev: 'Proyecto anterior',
-    next: 'Proyecto siguiente',
-    pause: 'Pausar',
-    play: 'Reproducir',
-    position: '{n} de {total}',
-    open: 'Ver caso',
-    hint: 'Arrastra la cinta o usa los botones.',
+    pause: 'Pausar el movimiento de la cinta',
     cards: {
       citoo: { org: 'Citoo', name: 'Agenda y reservas', metric: '5 áreas', note: 'reservas, agenda, catálogo, equipo e inventario' },
       compass: { org: 'Distrivalto', name: 'Compass', metric: 'RAG', note: 'respuestas con citas y permisos' },
       forusguide: { org: 'ForUsAll', name: 'ForUsGuide', metric: '~1,2 min', note: 'primera respuesta en tickets' },
-      forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'documentados en el repositorio' },
+      forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'que automatizan operaciones del portal' },
       holstein: { org: 'Distrivalto', name: 'Calculadora B2B', metric: '187+', note: 'pruebas de referencia en CI' },
       purchasing: { org: 'Distrivalto', name: 'Órdenes de compra', metric: '200+', note: 'pruebas automatizadas en CI' },
       sourcedesk: { org: 'Distrivalto', name: 'SourceDesk', metric: 'Offline', note: 'IndexedDB y Supabase' },
@@ -134,7 +126,7 @@ export default {
         summary:
           'Diseñé y mantuve una plataforma de nueve bots para automatizar operaciones del portal de ForUsAll. La migré a Google Cloud y publiqué su catálogo como herramientas MCP.',
         results: [
-          { figure: '9', text: 'bots documentados en el README público' },
+          { figure: '9', text: 'bots que automatizan operaciones del portal' },
           { figure: '~1.000', text: 'participantes actualizados por lotes en un solo día' },
         ],
         details: [
@@ -142,7 +134,6 @@ export default {
           'Cada ejecución deja evidencias y métricas para revisar qué hizo el bot.',
           'Migración a Google Cloud con Cloud Run y catálogo de automatizaciones expuesto por MCP.',
         ],
-        links: { repo: 'Ver repositorio', pr: 'Ver pull request' },
       },
       b2b: {
         name: 'Portal B2B de inventario',

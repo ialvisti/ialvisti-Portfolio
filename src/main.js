@@ -24,160 +24,123 @@ function initMenu() {
   matchMedia('(min-width: 48rem)').addEventListener('change', close);
 }
 
-// Cinta del hero: tres carriles separados (anterior, actual, siguiente).
-// Cada tarjeta solo se traslada a su carril y gira sobre su propio centro, así las caras nunca se solapan.
+// Cinta de película del hero: un tramo de cinta curvado delante del nombre. Los fotogramas avanzan sin pausa
+// sobre un cilindro de radio R visto en perspectiva; el cilindro se inclina ~13° en diagonal ascendente, así
+// las caras laterales giran en profundidad y la cinta vuelve por detrás. Cada fotograma ocupa una posición s
+// con paso fijo (pitch) mayor que su ancho más el margen del hover, de modo que ninguna cara visible se
+// solapa con otra. La fase es modular y el salto de vuelta ocurre detrás, con las caras ocultas.
+// Con movimiento reducido o sin JS queda la fila desplazable de CSS.
 function initReel(root) {
-  if (!root) return;
+  if (!root || reducedMotion.matches) return;
   const viewport = root.querySelector('[data-reel-viewport]');
+  const ring = root.querySelector('.reel__ring');
   const cards = [...root.querySelectorAll('.reel__card')];
-  const controls = document.querySelector('[data-reel-controls]');
-  if (!viewport || !controls || cards.length < 3) return;
+  const toggle = root.querySelector('[data-reel-toggle]');
+  if (!viewport || !ring || !toggle || cards.length < 3) return;
+
+  root.classList.add('is-film');
+  toggle.hidden = false;
 
   const count = cards.length;
-  const interval = 3600; // ms por tarjeta
-  const maxSteps = count * 2; // la rotación automática se detiene sola tras dos vueltas
-  const position = controls.querySelector('[data-reel-position]');
-  const current = controls.querySelector('[data-reel-current]');
-  const live = controls.querySelector('[data-reel-live]');
-  const toggle = controls.querySelector('[data-reel-toggle]');
-  const toggleLabel = controls.querySelector('[data-reel-toggle-label]');
-  const bars = [...controls.querySelectorAll('.reel__progress span')];
-
-  let active = 0;
-  let playing = !reducedMotion.matches;
-  let steps = 0;
-  let hovering = false;
-  let focused = false;
+  let pitch = 0;
+  let loop = 0;
+  let radius = 0;
+  let speed = 0;
+  let offset = 0;
+  let last = 0;
+  let frame = 0;
   let onScreen = true;
-  let timer = 0;
-  let drag = null;
-  let suppressClick = false;
+  let userPaused = false;
+  let keyboardHold = false;
 
-  root.classList.add('is-lanes');
-  controls.hidden = false;
-
-  const offset = (i) => {
-    let o = (((i - active) % count) + count) % count;
-    if (o > count / 2) o -= count;
-    return o;
-  };
-
-  function render(animate = true) {
-    cards.forEach((card, i) => {
-      const o = offset(i);
-      const before = card.dataset.offset === undefined ? o : Number(card.dataset.offset);
-      card.classList.toggle('no-anim', !animate || Math.abs(o - before) > 1);
-      card.dataset.offset = String(o);
-      card.style.setProperty('--o', String(Math.max(-2, Math.min(2, o))));
-      card.classList.toggle('is-active', o === 0);
-      card.classList.toggle('is-side', Math.abs(o) === 1);
-      card.classList.toggle('is-hidden', Math.abs(o) > 1);
-    });
-    position.textContent = fill(position.dataset.template, { n: active + 1, total: count });
-    current.textContent = cards[active].dataset.name;
-    bars.forEach((bar, i) => bar.classList.toggle('is-active', i === active));
-  }
-
-  function goTo(index, announce = false) {
-    active = ((index % count) + count) % count;
+  function measure() {
+    const vw = viewport.clientWidth;
+    const w = cards[0].offsetWidth;
+    const h = cards[0].offsetHeight;
+    const narrow = vw < 640;
+    // Zona visible acotada: ~920–980 px en escritorio (3–4 caras); en móvil algo más ancha que la pantalla
+    // para que las caras laterales sigan reconocibles antes de recortarse en el borde.
+    const zone = narrow ? vw * 1.7 : Math.min(vw - 64, 980);
+    radius = Math.max(w * 0.9, (zone - w) / 2);
+    pitch = w * 1.45;
+    // La vuelta entera debe cubrir al menos ±110° para que el salto modular quede detrás.
+    loop = Math.max(pitch * count, radius * 2 * 1.92);
+    speed = narrow ? 24 : 34; // px por segundo sobre la cinta
+    const tilt = narrow ? 10 : 13;
+    viewport.style.perspective = `${Math.round(Math.max(900, radius * 3.2))}px`;
+    ring.style.transform = `rotateZ(${-tilt}deg) rotateX(-10deg)`;
+    viewport.style.blockSize = `${Math.round(h * 1.05 + Math.min(zone, vw) * Math.sin((tilt * Math.PI) / 180) + 24)}px`;
     render();
-    if (announce) live.textContent = `${position.textContent}: ${cards[active].dataset.name}`;
   }
 
-  function schedule() {
-    clearTimeout(timer);
-    if (!playing || hovering || focused || drag || !onScreen || document.hidden) return;
-    timer = setTimeout(() => {
-      steps += 1;
-      goTo(active + 1);
-      if (steps >= maxSteps) setPlaying(false);
-      else schedule();
-    }, interval);
+  function render() {
+    cards.forEach((card, i) => {
+      const s = ((((i * pitch + offset) % loop) + loop) % loop) - loop / 2;
+      const phi = s / radius;
+      const facing = Math.cos(phi);
+      const x = radius * Math.sin(phi);
+      const z = radius * (facing - 1);
+      card.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${phi.toFixed(4)}rad)`;
+      card.classList.toggle('is-hidden', facing < 0.3);
+    });
   }
 
-  function setPlaying(value) {
-    playing = value;
-    if (value && steps >= maxSteps) steps = 0;
-    controls.dataset.state = value ? 'playing' : 'paused';
-    toggleLabel.textContent = value ? toggle.dataset.labelPause : toggle.dataset.labelPlay;
-    schedule();
-  }
+  const running = () => onScreen && !document.hidden && !userPaused && !keyboardHold;
 
-  const manual = (delta) => {
-    setPlaying(false);
-    goTo(active + delta, true);
-  };
-  controls.querySelector('[data-reel-prev]').addEventListener('click', () => manual(-1));
-  controls.querySelector('[data-reel-next]').addEventListener('click', () => manual(1));
-  toggle.addEventListener('click', () => setPlaying(!playing));
-
-  viewport.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') {
-      hovering = true;
-      schedule();
+  function tick(now) {
+    frame = 0;
+    if (!running()) {
+      last = 0;
+      return;
     }
-  });
-  viewport.addEventListener('pointerleave', () => {
-    hovering = false;
-    schedule();
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    last = now;
+    offset = (offset + speed * dt) % loop;
+    render();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function wake() {
+    if (!frame && running()) frame = requestAnimationFrame(tick);
+  }
+
+  // Pausa accesible: el botón solo aparece al recibir foco de teclado.
+  toggle.addEventListener('click', () => {
+    userPaused = !userPaused;
+    toggle.setAttribute('aria-pressed', String(userPaused));
+    wake();
   });
 
-  // Al tabular, la tarjeta enfocada pasa al carril central y la rotación se pausa.
+  // El teclado detiene la cinta y lleva el fotograma enfocado al centro; el clic con ratón no la detiene.
   root.addEventListener('focusin', (event) => {
-    focused = true;
     const card = event.target.closest('.reel__card');
-    if (card && cards.indexOf(card) !== active) goTo(cards.indexOf(card));
-    schedule();
+    if (!card || !event.target.matches(':focus-visible')) return;
+    keyboardHold = true;
+    offset = loop / 2 - cards.indexOf(card) * pitch;
+    render();
   });
   root.addEventListener('focusout', (event) => {
-    if (!root.contains(event.relatedTarget)) {
-      focused = false;
-      schedule();
+    if (!event.relatedTarget || !event.relatedTarget.closest('.reel__card')) {
+      keyboardHold = false;
+      wake();
     }
   });
 
-  // Deslizar en horizontal cambia de tarjeta; touch-action: pan-y deja el scroll vertical al navegador.
-  viewport.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    drag = { x: event.clientX, id: event.pointerId };
-  });
-  const endDrag = (event) => {
-    if (!drag || event.pointerId !== drag.id) return;
-    const dx = event.clientX - drag.x;
-    drag = null;
-    if (Math.abs(dx) > 40) {
-      suppressClick = true;
-      manual(dx < 0 ? 1 : -1);
-    } else {
-      schedule();
-    }
-  };
-  viewport.addEventListener('pointerup', endDrag);
-  viewport.addEventListener('pointercancel', endDrag);
-  viewport.addEventListener(
-    'click',
-    (event) => {
-      if (suppressClick) {
-        event.preventDefault();
-        event.stopPropagation();
-        suppressClick = false;
-      }
-    },
-    true,
-  );
-  viewport.addEventListener('dragstart', (event) => event.preventDefault());
-
+  new ResizeObserver(measure).observe(viewport);
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
-    schedule();
+    wake();
   }).observe(root);
-  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('visibilitychange', wake);
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) setPlaying(false);
+    if (reducedMotion.matches) {
+      userPaused = true;
+      toggle.setAttribute('aria-pressed', 'true');
+    }
   });
 
-  render(false);
-  setPlaying(playing);
+  measure();
+  wake();
 }
 
 // El selector de idioma es un <details> nativo; aquí solo se cierra con Escape o al tocar fuera.

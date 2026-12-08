@@ -33,7 +33,7 @@ npm run preview # sirve dist/ en local
 
 Sin JavaScript la página conserva todo el contenido: la cinta del hero es una fila desplazable,
 el menú usa popover nativo y el filtro de proyectos funciona con radios y `:has()`.
-Con `prefers-reduced-motion` la cinta no gira sola y se maneja con los botones o arrastrando.
+Con `prefers-reduced-motion` la cinta queda como una fila desplazable. Al navegar con teclado, el control para pausar aparece al recibir el foco.
 
 Para cambiar el dominio de canonical, hreflang y sitemap, define `SITE_URL` al construir.
 

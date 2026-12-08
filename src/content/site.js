@@ -9,6 +9,8 @@ export const site = {
   email: 'ivan.alvist@gmail.com',
   github: 'https://github.com/ialvisti',
   githubLabel: 'github.com/ialvisti',
+  whatsapp: 'https://wa.me/573028612090',
+  whatsappLabel: '+57 302 861 2090',
   sourceRepo: 'https://github.com/ialvisti/ialvisti-Portfolio',
 };
 
@@ -37,7 +39,6 @@ export const projects = [
     id: 'forusbots',
     tags: ['automation', 'agents'],
     stack: ['Node.js', 'Playwright', 'MCP', 'Cloud Run'],
-    links: { repo: 'https://github.com/ialvisti/ForUsBots', pr: 'https://github.com/ialvisti/ForUsBots/pull/1' },
   },
   {
     id: 'b2b',
@@ -82,15 +83,15 @@ export const projects = [
   },
 ];
 
-// Orden de la cinta del hero (tarjetas tipográficas). `band` elige el tono de la cápsula.
+// Orden de los fotogramas de la cinta del hero.
 export const reel = [
-  { id: 'citoo', band: 2 },
-  { id: 'compass', band: 3 },
-  { id: 'forusguide', band: 1 },
-  { id: 'forusbots', band: 4 },
-  { id: 'holstein', band: 2 },
-  { id: 'purchasing', band: 1 },
-  { id: 'sar', band: 3 },
+  { id: 'citoo' },
+  { id: 'compass' },
+  { id: 'forusguide' },
+  { id: 'forusbots' },
+  { id: 'holstein' },
+  { id: 'purchasing' },
+  { id: 'sar' },
 ];
 
 // Stack con logos locales (procedencia y licencias en src/assets/stack).

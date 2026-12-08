@@ -49,25 +49,17 @@ export default {
     role: 'AI engineering and technical leadership',
     place: 'in Medellín, Colombia',
     lede: 'I design the architecture and lead delivery of AI systems in production. I define how they are evaluated, operated and improved.',
-    cta: 'View experience',
-    secondary: 'View projects',
   },
 
   reel: {
     label: 'Featured projects',
     roledescription: 'carousel',
-    prev: 'Previous project',
-    next: 'Next project',
-    pause: 'Pause',
-    play: 'Play',
-    position: '{n} of {total}',
-    open: 'View case',
-    hint: 'Drag the reel or use the buttons.',
+    pause: 'Pause the filmstrip motion',
     cards: {
       citoo: { org: 'Citoo', name: 'Scheduling and bookings', metric: '5 areas', note: 'booking, schedule, catalog, team and inventory' },
       compass: { org: 'Distrivalto', name: 'Compass', metric: 'RAG', note: 'cited answers with permissions' },
       forusguide: { org: 'ForUsAll', name: 'ForUsGuide', metric: '~1.2 min', note: 'first response on tickets' },
-      forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'documented in the repository' },
+      forusbots: { org: 'ForUsAll', name: 'ForUsBots', metric: '9 bots', note: 'that automate portal operations' },
       holstein: { org: 'Distrivalto', name: 'B2B pricing calculator', metric: '187+', note: 'golden tests in CI' },
       purchasing: { org: 'Distrivalto', name: 'Purchase orders', metric: '200+', note: 'automated tests in CI' },
       sourcedesk: { org: 'Distrivalto', name: 'SourceDesk', metric: 'Offline', note: 'IndexedDB and Supabase' },
@@ -134,7 +126,7 @@ export default {
         summary:
           'I designed and maintained a nine-bot platform for automating ForUsAll portal operations. I migrated it to Google Cloud and exposed its automation catalog through MCP.',
         results: [
-          { figure: '9', text: 'bots documented in the public README' },
+          { figure: '9', text: 'bots that automate portal operations' },
           { figure: '~1,000', text: 'participants updated in batches in a single day' },
         ],
         details: [
@@ -142,7 +134,6 @@ export default {
           'Every run leaves evidence and metrics to review what the bot did.',
           'Migration to Google Cloud with Cloud Run, and the automation catalog exposed through MCP.',
         ],
-        links: { repo: 'View repository', pr: 'View pull request' },
       },
       b2b: {
         name: 'B2B inventory portal',

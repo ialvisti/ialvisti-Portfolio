@@ -9,23 +9,10 @@ import en from '../content/en.js';
 const copy = { es, en };
 
 const absolute = (path) => `${site.url}${path}`;
-const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
 const icon = {
   menu: raw(
     '<svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-  ),
-  prev: raw(
-    '<svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>',
-  ),
-  next: raw(
-    '<svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>',
-  ),
-  pause: raw(
-    '<svg class="icon icon--pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>',
-  ),
-  play: raw(
-    '<svg class="icon icon--play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z"/></svg>',
   ),
 };
 
@@ -132,21 +119,17 @@ function languageSelector({ t, loc }) {
 function hero(ctx) {
   const { t } = ctx;
   const r = t.reel;
-  const total = reel.length;
 
-  // Tarjetas tipográficas: sin imágenes. La banda de color lleva la métrica o la palabra técnica.
-  const card = (entry, i) => {
+  // Fotogramas tipográficos de una tira de película: cada uno enlaza a su caso.
+  const frame = (entry) => {
     const c = r.cards[entry.id];
     return html`
-        <li class="reel__card" style="--i: ${i}" data-name="${c.name}">
+        <li class="reel__card" data-name="${c.name}">
           <a class="reel__link" href="#project-${entry.id}">
-            <span class="reel__visual reel__visual--band reel__visual--${entry.band}" aria-hidden="true">${c.metric}</span>
-            <span class="reel__text">
-              <span class="reel__org">${c.org}</span>
-              <span class="reel__name">${c.name}</span>
-              <span class="reel__note">${c.metric ? html`<span class="visually-hidden">${c.metric} </span>` : ''}${c.note}</span>
-              <span class="reel__open">${r.open}</span>
-            </span>
+            <span class="reel__org">${c.org}</span>
+            <span class="reel__name">${c.name}</span>
+            ${c.metric ? html`<span class="reel__metric">${c.metric}</span>` : ''}
+            <span class="reel__note">${c.note}</span>
           </a>
         </li>`;
   };
@@ -155,29 +138,16 @@ function hero(ctx) {
   <div class="hero__stage">
     <h1 class="hero__wordmark">${site.name}</h1>
     <div class="reel" data-reel role="group" aria-roledescription="${r.roledescription}" aria-label="${r.label}">
+      <button class="reel__toggle" type="button" data-reel-toggle aria-pressed="false" hidden>${r.pause}</button>
       <div class="reel__viewport" data-reel-viewport>
-        <ul class="reel__ring" role="list">${reel.map(card)}
+        <ul class="reel__ring" role="list">${reel.map(frame)}
         </ul>
       </div>
     </div>
   </div>
   <div class="wrap hero__strip">
-    <div class="hero__intro">
-      <p class="hero__role">${t.hero.role} <span class="hero__place">${t.hero.place}</span></p>
-      <p class="hero__lede">${t.hero.lede}</p>
-    </div>
-    <p class="hero__actions">
-      <a class="button button--ivory" href="#${t.ids.career}">${t.hero.cta}</a>
-      <a class="text-link text-link--ivory" href="#${t.ids.projects}">${t.hero.secondary}</a>
-    </p>
-    <div class="reel__controls" data-reel-controls hidden>
-      <button class="reel__button" type="button" data-reel-prev aria-label="${r.prev}">${icon.prev}</button>
-      <button class="reel__button reel__button--play" type="button" data-reel-toggle data-label-pause="${r.pause}" data-label-play="${r.play}">${icon.pause}${icon.play}<span data-reel-toggle-label>${r.pause}</span></button>
-      <button class="reel__button" type="button" data-reel-next aria-label="${r.next}">${icon.next}</button>
-      <p class="reel__status"><span data-reel-position data-template="${r.position}">${fill(r.position, { n: 1, total })}</span> <span class="reel__current" data-reel-current>${r.cards[reel[0].id].name}</span></p>
-      <p class="reel__progress" aria-hidden="true">${reel.map((_, i) => html`<span${i === 0 ? raw(' class="is-active"') : ''}></span>`)}</p>
-      <p class="visually-hidden" role="status" data-reel-live></p>
-    </div>
+    <p class="hero__role">${t.hero.role} <span class="hero__place">${t.hero.place}</span></p>
+    <p class="hero__lede">${t.hero.lede}</p>
   </div>
 </section>`;
 }
@@ -318,6 +288,7 @@ function contact({ t }) {
         <p class="contact__status" role="status" data-copy-status></p>
       </div>
       <ul class="contact__links" role="list">
+        <li><a class="text-link" href="${site.whatsapp}">WhatsApp <span class="contact__number">${site.whatsappLabel}</span></a></li>
         <li><a class="text-link" href="${site.github}">${c.github}</a></li>
         <li>${c.place}</li>
       </ul>
