@@ -15,6 +15,7 @@ export default {
   },
 
   status: 'EN PRODUCCIÓN',
+  statusDevelopment: 'EN DESARROLLO',
 
   stack: {
     title: 'Stack tecnológico',
@@ -115,15 +116,15 @@ export default {
         org: 'Distrivalto',
         context: 'Asistente interno de conocimiento',
         summary:
-          'Asistente interno de conocimiento para los proyectos de Distrivalto. Implementé respuestas con citas y acceso por proyecto, e integré guías de uso en el chat de Valto AI Suite.',
+          'Dirigí el diseño técnico de un asistente interno de conocimiento para los proyectos de Distrivalto: responde con citas a las fuentes y aplica permisos por proyecto.',
         results: [
-          { text: 'Integración interna entregada: el widget de Compass funciona dentro de Valto AI Suite, la plataforma interna de herramientas de IA.' },
+          { text: 'Integración interna entregada: el widget de Compass funciona dentro de Valto AI Suite, junto con las guías de uso de cada proyecto.' },
         ],
         details: [
-          'Recuperación con citas a las fuentes y control de acceso por organización y proyecto.',
+          'Implementé la recuperación con citas y el control de acceso por organización y proyecto.',
           'API con respuestas en streaming, historial de conversación y feedback de los usuarios.',
-          'Widget de chat reutilizable, con pruebas sobre la integración en Valto AI Suite.',
-          'En Valto AI Suite también ayudé a integrar las guías de proyectos y la búsqueda de ayuda.',
+          'Widget de chat reutilizable, con pruebas sobre su integración en Valto AI Suite.',
+          'En Valto AI Suite también integré las guías de proyectos y la búsqueda de ayuda.',
         ],
       },
       forusbots: {
@@ -146,16 +147,16 @@ export default {
       b2b: {
         name: 'Portal B2B de inventario',
         org: 'Distrivalto',
-        context: 'Equipo comercial, trabajo en equipo',
+        context: 'Ventas',
         summary:
-          'Portal interno para que el equipo comercial gestione inventario y catálogo, prepare selecciones de productos y genere borradores de Excel y PDF.',
+          'Lideré el diagnóstico con ventas y el diseño de su herramienta principal para atender a quienes compran a Distrivalto: catálogo, inventario, selección de productos y cotizaciones para clientes finales.',
         results: [
-          { text: 'Construido en equipo para el trabajo diario del equipo comercial con inventario y catálogo.' },
+          { text: 'Coordiné la entrega con el equipo que lo implementó. Hoy es la herramienta principal de ventas.' },
         ],
         details: [
-          'Consulta de inventario y catálogo con selecciones de productos.',
-          'Exportación de borradores a Excel y PDF.',
-          'Cálculo de CBM para las selecciones de productos.',
+          'Consulta de catálogo y disponibilidad de inventario en un solo lugar.',
+          'Cotizaciones emitidas directamente a los clientes a partir de la selección de productos.',
+          'Cálculo de CBM y exportación a Excel y PDF.',
         ],
       },
       holstein: {
@@ -169,9 +170,9 @@ export default {
           { figure: '~5.000', text: 'SKU en el catálogo que cotiza' },
         ],
         details: [
-          'Motor de precios con reglas verificadas por el equipo y por ventas.',
+          'Definí las reglas de precio con ventas y las convertí en casos de referencia.',
+          'Coordiné la validación de esas reglas con el equipo antes de cada entrega.',
           'Acceso autenticado con Microsoft Entra ID y catálogo desde Plytix.',
-          'Es un proyecto distinto del portal B2B: aquí se cotiza y se calculan precios.',
         ],
       },
       containers: {
@@ -179,11 +180,11 @@ export default {
         org: 'Distrivalto',
         context: 'Logística',
         summary:
-          'Convertí las restricciones de carga de logística en pruebas de aceptación e implementé un reempaque que verifica los límites de peso.',
+          'Lideré el diseño con logística: convertí sus restricciones de carga en criterios de aceptación e implementé un reempaque que respeta los límites de peso.',
         results: [{ text: 'La herramienta propone planes de carga con una vista 3D.' }],
         details: [
-          'Restricciones de logística escritas como pruebas de aceptación.',
-          'Reempaque que respeta los límites de peso del contenedor.',
+          'Documenté las restricciones de carga como pruebas de aceptación.',
+          'Reempaque que verifica los límites de peso del contenedor.',
           'Vista 3D del plan de carga con Three.js.',
         ],
       },
@@ -192,8 +193,10 @@ export default {
         org: 'Distrivalto',
         context: 'Calidad de producto',
         summary:
-          'Portal de seguimiento de reclamos de calidad entre clientes, Distrivalto y fábricas. Implementé una integración de consulta para automatizaciones y habilité fichas de fábrica en inglés.',
-        results: [{ text: 'Mis mejoras forman parte de la entrega interna en producción.' }],
+          'Diseñé y desarrollé de principio a fin el portal que centraliza el seguimiento de reclamos de calidad entre clientes, Distrivalto y fábricas.',
+        results: [
+          { text: 'Entregado en producción interna, con la integración de consulta para automatizaciones y las fichas de fábrica en inglés.' },
+        ],
         details: [
           'Integración de solo lectura para que las automatizaciones consulten los reclamos.',
           'Fichas de fábrica en inglés para los proveedores.',
@@ -204,16 +207,16 @@ export default {
         org: 'Distrivalto',
         context: 'Compras',
         summary:
-          'Plataforma que reemplazó el correo por aprobaciones rastreables, desde la solicitud hasta la orden de compra.',
+          'Lideré el paso del correo a un flujo de aprobaciones rastreable con compras y las áreas solicitantes, desde la solicitud hasta la orden de compra.',
         results: [
           { figure: '200+', text: 'pruebas automatizadas en CI' },
           { text: 'Cada solicitud se sigue hasta la aprobación final de la orden de compra.' },
         ],
         details: [
-          'Diseñé el modelo de dominio y el flujo de aprobaciones con compras y las áreas solicitantes.',
+          'Diseñé el modelo de dominio y las reglas de aprobación.',
+          'Definí la arquitectura en Azure: Terraform, Azure Container Apps y reversión automática.',
+          'Delegué pantallas, formularios y pruebas a especialistas de automatización.',
           'Piloto con un equipo antes de ampliar el uso.',
-          'Asumí la infraestructura en Azure y la integración continua; delegué pantallas, formularios y pruebas a especialistas de automatización.',
-          'Despliegue con Terraform en Azure Container Apps y reversión automática.',
         ],
       },
       sourcedesk: {
@@ -221,13 +224,12 @@ export default {
         org: 'Distrivalto',
         context: '139.ª Feria de Cantón',
         summary:
-          'App offline-first para que los compradores registren proveedores en la Feria de Cantón sin depender de la conexión.',
-        results: [{ text: 'Capacité a los compradores antes del viaje y los acompañé durante la feria.' }],
+          'Lideré con los compradores el diseño y la entrega de una app offline-first para registrar proveedores en la Feria de Cantón sin depender de la conexión.',
+        results: [{ text: 'Capacité a los compradores antes del viaje y los acompañé durante la feria, incluida la recuperación de datos de campo.' }],
         details: [
           'Definí el alcance alrededor de una conectividad poco confiable.',
-          'Guarda los registros en IndexedDB y los sincroniza con Supabase con seguridad por fila.',
+          'Los registros se guardan en IndexedDB y se sincronizan con Supabase con seguridad por fila.',
           'Lee tarjetas de presentación con OCR y crea los seguimientos en Asana.',
-          'Durante la feria apoyé la recuperación de datos de campo.',
         ],
       },
       sar: {
@@ -256,7 +258,7 @@ export default {
         org: 'Distrivalto',
         role: 'Ingeniero de IA y líder de automatización',
         period: 'Desde nov. 2025',
-        line: 'Dirijo la automatización de compras, ventas, logística y finanzas: defino la arquitectura, priorizo por impacto y factibilidad, y reviso cada entrega. Llevé las solicitudes de compra del correo a aprobaciones rastreables sobre Azure.',
+        line: 'Lidero la automatización de compras, ventas, logística y finanzas. Me reúno con los responsables de cada área para mapear sus problemas y procesos, diseño la solución y su infraestructura, y coordino al equipo que la implementa.',
       },
       {
         org: 'ForUsAll',

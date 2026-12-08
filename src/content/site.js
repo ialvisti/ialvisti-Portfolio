@@ -21,13 +21,8 @@ export const locales = {
 // Las claves de `tags` alimentan el filtro de proyectos; sus nombres visibles están en cada idioma.
 export const filters = ['agents', 'automation', 'product'];
 
-// Todos los proyectos muestran el mismo estado (`status` en cada idioma).
+// Estado por defecto: en producción (`status` en cada idioma). `status: 'development'` usa `statusDevelopment` (hoy solo Citoo).
 export const projects = [
-  {
-    id: 'citoo',
-    tags: ['product'],
-    stack: [],
-  },
   {
     id: 'compass',
     tags: ['agents', 'product'],
@@ -73,6 +68,12 @@ export const projects = [
     id: 'sourcedesk',
     tags: ['product'],
     stack: ['React', 'IndexedDB', 'Supabase', 'OCR', 'Asana'],
+  },
+  {
+    id: 'citoo',
+    tags: ['product'],
+    status: 'development',
+    stack: [],
   },
   {
     id: 'sar',

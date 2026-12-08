@@ -192,7 +192,7 @@ function projectList({ t }) {
     return html`
       <li class="project" data-tags="${project.tags.join(' ')}">
         <article class="project__body" aria-labelledby="${titleId}">
-          <p class="project__meta"><span class="project__org">${c.org}</span> <span class="project__context">${c.context}</span> <span class="status">${t.status}</span></p>
+          <p class="project__meta"><span class="project__org">${c.org}</span> <span class="project__context">${c.context}</span> <span class="status">${project.status === 'development' ? t.statusDevelopment : t.status}</span></p>
           <div class="project__main">
             <h3 class="project__name" id="${titleId}">${c.name}</h3>
             <p class="project__summary">${c.summary}</p>

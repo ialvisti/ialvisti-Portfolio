@@ -15,6 +15,7 @@ export default {
   },
 
   status: 'IN PRODUCTION',
+  statusDevelopment: 'IN DEVELOPMENT',
 
   stack: {
     title: 'Technology stack',
@@ -115,15 +116,15 @@ export default {
         org: 'Distrivalto',
         context: 'Internal knowledge assistant',
         summary:
-          'Internal knowledge assistant for Distrivalto projects. I implemented source-backed answers and project-level access, and integrated usage guides into the Valto AI Suite chat.',
+          'I led the technical design of an internal knowledge assistant for Distrivalto projects: it answers with source citations and enforces project-level access.',
         results: [
-          { text: 'Internal integration delivered: the Compass widget runs inside Valto AI Suite, the internal platform of AI tools.' },
+          { text: 'Internal integration delivered: the Compass widget runs inside Valto AI Suite, together with each project’s usage guides.' },
         ],
         details: [
-          'Retrieval with source citations and access control per organization and project.',
+          'I implemented retrieval with citations and access control per organization and project.',
           'An API with streaming responses, conversation history and user feedback.',
-          'A reusable chat widget, with tests on the Valto AI Suite integration.',
-          'In Valto AI Suite I also helped integrate project guides and help search.',
+          'A reusable chat widget, with tests on its Valto AI Suite integration.',
+          'In Valto AI Suite I also integrated project guides and help search.',
         ],
       },
       forusbots: {
@@ -146,16 +147,16 @@ export default {
       b2b: {
         name: 'B2B inventory portal',
         org: 'Distrivalto',
-        context: 'Sales team, team effort',
+        context: 'Sales',
         summary:
-          'Internal portal for the sales team to manage inventory and catalog items, prepare product selections, and generate draft Excel and PDF exports.',
+          'I led discovery with sales and the design of their main tool for serving the people and companies that buy from Distrivalto: catalog, inventory, product selections and quotes to customers.',
         results: [
-          { text: 'Built as a team effort for the sales team’s daily inventory and catalog work.' },
+          { text: 'I coordinated delivery with the team that built it. The portal is now the main tool for sales.' },
         ],
         details: [
-          'Inventory and catalog browsing with product selections.',
-          'Draft exports to Excel and PDF.',
-          'A CBM calculation for product selections.',
+          'Catalog lookup and inventory availability in one place.',
+          'Quotes issued directly to customers from the product selection.',
+          'CBM calculation and exports to Excel and PDF.',
         ],
       },
       holstein: {
@@ -169,9 +170,9 @@ export default {
           { figure: '~5,000', text: 'SKUs in the catalog it quotes' },
         ],
         details: [
-          'A pricing engine whose rules the team and sales verified.',
+          'I defined the pricing rules with sales and turned them into golden cases.',
+          'I coordinated rule validation with the team before each delivery.',
           'Authenticated access with Microsoft Entra ID and the catalog from Plytix.',
-          'A separate project from the B2B portal: this one handles quotes and prices.',
         ],
       },
       containers: {
@@ -179,11 +180,11 @@ export default {
         org: 'Distrivalto',
         context: 'Logistics',
         summary:
-          'I turned logistics loading constraints into acceptance tests and implemented repacking to check payload limits.',
+          'I led the design with logistics: I turned their loading constraints into acceptance criteria and implemented repacking that respects weight limits.',
         results: [{ text: 'The tool proposes loading plans with a 3D preview.' }],
         details: [
-          'Logistics constraints written as acceptance tests.',
-          'Repacking that respects the container’s weight limits.',
+          'I documented loading constraints as acceptance tests.',
+          'Repacking that checks the container’s payload limits.',
           'A 3D preview of the loading plan with Three.js.',
         ],
       },
@@ -192,8 +193,10 @@ export default {
         org: 'Distrivalto',
         context: 'Product quality',
         summary:
-          'Portal for tracking product quality claims across customers, Distrivalto and factories. I implemented a read-only automation integration and added English factory sheets.',
-        results: [{ text: 'My improvements are part of the internal production release.' }],
+          'I designed and built the portal end to end to give customers, Distrivalto and factories one place to track product quality claims.',
+        results: [
+          { text: 'Delivered to internal production, including the read-only automation integration and English factory sheets.' },
+        ],
         details: [
           'A read-only integration so automations can look up claims.',
           'English factory sheets for suppliers.',
@@ -204,16 +207,16 @@ export default {
         org: 'Distrivalto',
         context: 'Purchasing',
         summary:
-          'A platform that replaced email with traceable approvals, from the request to the purchase order.',
+          'I led the move from email to a traceable approval flow with purchasing and the requesting departments, from the request to the purchase order.',
         results: [
           { figure: '200+', text: 'automated tests in CI' },
           { text: 'Each request is tracked through final purchase order approval.' },
         ],
         details: [
-          'I designed the domain model and the approval flow with purchasing and the requesting departments.',
+          'I designed the domain model and the approval rules.',
+          'I set the Azure architecture: Terraform, Azure Container Apps and automated rollback.',
+          'I delegated screens, forms and tests to automation specialists.',
           'Piloted with one team before wider rollout.',
-          'I owned the Azure infrastructure and CI, and delegated screens, forms and tests to automation specialists.',
-          'Deployed with Terraform on Azure Container Apps, with automated rollback.',
         ],
       },
       sourcedesk: {
@@ -221,13 +224,12 @@ export default {
         org: 'Distrivalto',
         context: '139th Canton Fair',
         summary:
-          'An offline-first app so buyers could record suppliers at the Canton Fair without depending on the connection.',
-        results: [{ text: 'I trained the buyers before the trip and supported them during the fair.' }],
+          'I led the design and delivery, with the buyers, of an offline-first app to record suppliers at the Canton Fair without depending on the connection.',
+        results: [{ text: 'I trained the buyers before the trip and supported them during the fair, including recovering field data.' }],
         details: [
           'I set the scope around unreliable connectivity.',
           'Records are stored in IndexedDB and synced to Supabase under row-level security.',
           'Reads business cards with OCR and creates follow-ups in Asana.',
-          'During the fair I helped recover field data.',
         ],
       },
       sar: {
@@ -256,7 +258,7 @@ export default {
         org: 'Distrivalto',
         role: 'AI engineer and automation lead',
         period: 'Since Nov 2025',
-        line: 'I lead automation for purchasing, sales, logistics and finance: I set the architecture, prioritize by impact and feasibility, and review every delivery. I moved purchase requests from email to traceable approvals on Azure.',
+        line: 'I lead automation for purchasing, sales, logistics and finance. I meet with each area’s leads to map their problems and processes, design the solution and its infrastructure, and coordinate the team that implements it.',
       },
       {
         org: 'ForUsAll',
